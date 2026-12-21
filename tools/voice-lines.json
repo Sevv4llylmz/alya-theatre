@@ -1,0 +1,1426 @@
+[
+ {
+  "voice": "en",
+  "text": "Where are they?"
+ },
+ {
+  "voice": "en",
+  "text": "Who can you see?"
+ },
+ {
+  "voice": "en",
+  "text": "What have they got?"
+ },
+ {
+  "voice": "en",
+  "text": "What colour is the cat?"
+ },
+ {
+  "voice": "en",
+  "text": "How do they feel?"
+ },
+ {
+  "voice": "alya",
+  "text": "I can see a park."
+ },
+ {
+  "voice": "alya",
+  "text": "Mia has got an apple."
+ },
+ {
+  "voice": "alya",
+  "text": "Leo has got a sandwich."
+ },
+ {
+  "voice": "alya",
+  "text": "The cat is orange and white."
+ },
+ {
+  "voice": "alya",
+  "text": "They are happy."
+ },
+ {
+  "voice": "alya",
+  "text": "Hello! My name is Alya."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm seven years old."
+ },
+ {
+  "voice": "alya",
+  "text": "Nice to meet you!"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite colour is lilac."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got pink glasses."
+ },
+ {
+  "voice": "alya",
+  "text": "I like tennis and volleyball."
+ },
+ {
+  "voice": "alya",
+  "text": "What about you?"
+ },
+ {
+  "voice": "alya",
+  "text": "Let me think…"
+ },
+ {
+  "voice": "alya",
+  "text": "My name is Alya."
+ },
+ {
+  "voice": "alya",
+  "text": "I like football, but my favourite sport is tennis."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğin renk ne?"
+ },
+ {
+  "voice": "alya",
+  "text": "I like swimming and cakes."
+ },
+ {
+  "voice": "tr",
+  "text": "Neleri seversin?"
+ },
+ {
+  "voice": "alya",
+  "text": "I don't like onions."
+ },
+ {
+  "voice": "tr",
+  "text": "Neleri sevmezsin?"
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a bike and a kite."
+ },
+ {
+  "voice": "tr",
+  "text": "Neyin var?"
+ },
+ {
+  "voice": "en",
+  "text": "What's your name?"
+ },
+ {
+  "voice": "alya",
+  "text": "My name is Alya. What's your name?"
+ },
+ {
+  "voice": "en",
+  "text": "How old are you?"
+ },
+ {
+  "voice": "alya",
+  "text": "I'm seven years old. How old are you?"
+ },
+ {
+  "voice": "en",
+  "text": "What's your favourite colour?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite colour is lilac. My bag is lilac."
+ },
+ {
+  "voice": "en",
+  "text": "Do you like tennis?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I do. It's my favourite sport."
+ },
+ {
+  "voice": "en",
+  "text": "How are you today?"
+ },
+ {
+  "voice": "alya",
+  "text": "I'm very happy today. How are you?"
+ },
+ {
+  "voice": "mia",
+  "text": "Hello! What's your name?"
+ },
+ {
+  "voice": "alya",
+  "text": "Hello! My name is Alya. What's your name?"
+ },
+ {
+  "voice": "tr",
+  "text": "Selam ver, adını söyle. Sonra onun adını sor."
+ },
+ {
+  "voice": "mia",
+  "text": "I'm Mia. Nice to meet you! How old are you?"
+ },
+ {
+  "voice": "alya",
+  "text": "Nice to meet you, Mia! I'm seven."
+ },
+ {
+  "voice": "tr",
+  "text": "Memnun olduğunu söyle. Sonra yaşını söyle."
+ },
+ {
+  "voice": "mia",
+  "text": "I'm seven too! Do you like tennis?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I do! My favourite sport is tennis."
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, severim de. En sevdiğin sporu söyle."
+ },
+ {
+  "voice": "mia",
+  "text": "Great! Have you got a ball?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I have. Here you are!"
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, var de. Topu ona ver."
+ },
+ {
+  "voice": "mia",
+  "text": "Thank you! Let's play!"
+ },
+ {
+  "voice": "alya",
+  "text": "Yippee! Let's play!"
+ },
+ {
+  "voice": "tr",
+  "text": "Çok sevin ve hadi oynayalım de."
+ },
+ {
+  "voice": "alya",
+  "text": "This is my family."
+ },
+ {
+  "voice": "alya",
+  "text": "This is my mum. Her hair is brown."
+ },
+ {
+  "voice": "alya",
+  "text": "My grandpa has got glasses."
+ },
+ {
+  "voice": "alya",
+  "text": "I visit my grandma on Sundays."
+ },
+ {
+  "voice": "alya",
+  "text": "My best friend is Mia."
+ },
+ {
+  "voice": "alya",
+  "text": "She's seven years old."
+ },
+ {
+  "voice": "alya",
+  "text": "He's my friend. His name is Leo."
+ },
+ {
+  "voice": "alya",
+  "text": "I love my family!"
+ },
+ {
+  "voice": "alya",
+  "text": "This is my mum."
+ },
+ {
+  "voice": "alya",
+  "text": "This is my mum. She's happy."
+ },
+ {
+  "voice": "tr",
+  "text": "Ailenden birini tanıt."
+ },
+ {
+  "voice": "alya",
+  "text": "My best friend is Mia. She's funny."
+ },
+ {
+  "voice": "tr",
+  "text": "En iyi arkadaşın kim?"
+ },
+ {
+  "voice": "alya",
+  "text": "My mum likes pears."
+ },
+ {
+  "voice": "tr",
+  "text": "Annen neyi sever?"
+ },
+ {
+  "voice": "alya",
+  "text": "I love my grandma because she's funny."
+ },
+ {
+  "voice": "tr",
+  "text": "Kimi seviyorsun? Neden?"
+ },
+ {
+  "voice": "en",
+  "text": "Who's this?"
+ },
+ {
+  "voice": "en",
+  "text": "Is Grandpa old or young?"
+ },
+ {
+  "voice": "en",
+  "text": "What colour is it?"
+ },
+ {
+  "voice": "alya",
+  "text": "We are in the kitchen."
+ },
+ {
+  "voice": "alya",
+  "text": "My grandpa is old."
+ },
+ {
+  "voice": "alya",
+  "text": "Mum's shirt is purple."
+ },
+ {
+  "voice": "alya",
+  "text": "We are happy."
+ },
+ {
+  "voice": "en",
+  "text": "Who's your best friend?"
+ },
+ {
+  "voice": "alya",
+  "text": "My best friend is Mia. She's seven."
+ },
+ {
+  "voice": "en",
+  "text": "Have you got a brother or a sister?"
+ },
+ {
+  "voice": "alya",
+  "text": "No, I haven't. I've got a cat!"
+ },
+ {
+  "voice": "en",
+  "text": "What's your mum's name?"
+ },
+ {
+  "voice": "alya",
+  "text": "Her name is Ayşe. I love my mum."
+ },
+ {
+  "voice": "en",
+  "text": "When do you visit your grandma?"
+ },
+ {
+  "voice": "alya",
+  "text": "I visit my grandma on Sundays. We eat cake."
+ },
+ {
+  "voice": "en",
+  "text": "Is your dad funny?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, he is. He's very funny."
+ },
+ {
+  "voice": "gran",
+  "text": "Hello, my dear! How are you today?"
+ },
+ {
+  "voice": "alya",
+  "text": "Hello, Grandma! I'm very happy. How are you?"
+ },
+ {
+  "voice": "tr",
+  "text": "Selam ver, çok mutlu olduğunu söyle. Onun nasıl olduğunu sor."
+ },
+ {
+  "voice": "gran",
+  "text": "I'm fine, thank you. Who's your best friend?"
+ },
+ {
+  "voice": "tr",
+  "text": "En iyi arkadaşının adını ve yaşını söyle."
+ },
+ {
+  "voice": "gran",
+  "text": "Has she got a brother?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, she has. His name is Leo."
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, var de. Onun adını söyle: Leo."
+ },
+ {
+  "voice": "gran",
+  "text": "Very nice! Are you hungry?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I am. Can I have some cake, please?"
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, acıktım de. Kibarca biraz pasta iste."
+ },
+ {
+  "voice": "gran",
+  "text": "Here you are, my dear."
+ },
+ {
+  "voice": "alya",
+  "text": "Thank you, Grandma! I love you!"
+ },
+ {
+  "voice": "tr",
+  "text": "Teşekkür et ve onu sevdiğini söyle."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm hungry. Let's eat!"
+ },
+ {
+  "voice": "alya",
+  "text": "Can I have a sandwich, please?"
+ },
+ {
+  "voice": "alya",
+  "text": "Have you got any juice?"
+ },
+ {
+  "voice": "alya",
+  "text": "I like carrots, but I don’t like onions."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite food is pizza."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm thirsty. Can I have some water?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's yummy!"
+ },
+ {
+  "voice": "alya",
+  "text": "How do you say this in English?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite food is chicken."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğin yemek ne?"
+ },
+ {
+  "voice": "alya",
+  "text": "Can I have some milk, please?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kafede ne istersin?"
+ },
+ {
+  "voice": "alya",
+  "text": "I like bananas, but I don’t like peas."
+ },
+ {
+  "voice": "tr",
+  "text": "Neyi sever, neyi sevmezsin?"
+ },
+ {
+  "voice": "alya",
+  "text": "In my lunchbox, I've got a sandwich and an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Beslenme çantanda ne var?"
+ },
+ {
+  "voice": "en",
+  "text": "What fruit can you see?"
+ },
+ {
+  "voice": "en",
+  "text": "What colour are the tomatoes?"
+ },
+ {
+  "voice": "en",
+  "text": "What has Mia got?"
+ },
+ {
+  "voice": "en",
+  "text": "What do you like?"
+ },
+ {
+  "voice": "alya",
+  "text": "I can see fruit and vegetables."
+ },
+ {
+  "voice": "alya",
+  "text": "The tomatoes are red."
+ },
+ {
+  "voice": "alya",
+  "text": "Mia has got a banana."
+ },
+ {
+  "voice": "alya",
+  "text": "I like oranges."
+ },
+ {
+  "voice": "en",
+  "text": "What's your favourite food?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite food is pizza. It's yummy!"
+ },
+ {
+  "voice": "en",
+  "text": "Do you like vegetables?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I do. I like carrots, but I don't like onions."
+ },
+ {
+  "voice": "en",
+  "text": "What's in your lunchbox?"
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a sandwich and some juice."
+ },
+ {
+  "voice": "en",
+  "text": "Are you thirsty?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I am. Can I have some water, please?"
+ },
+ {
+  "voice": "en",
+  "text": "Where do pears grow?"
+ },
+ {
+  "voice": "alya",
+  "text": "Pears grow on trees. I like pears."
+ },
+ {
+  "voice": "cook",
+  "text": "Hello! What would you like?"
+ },
+ {
+  "voice": "alya",
+  "text": "Hello! Can I have a cheese sandwich, please?"
+ },
+ {
+  "voice": "tr",
+  "text": "Selam ver ve kibarca peynirli sandviç iste."
+ },
+ {
+  "voice": "cook",
+  "text": "Here you are. Do you like carrots?"
+ },
+ {
+  "voice": "alya",
+  "text": "No, I don't. I like peas."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır, sevmem de. Bezelye sevdiğini söyle."
+ },
+ {
+  "voice": "cook",
+  "text": "OK! Here are some peas. Are you thirsty?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I am. Have you got any orange juice?"
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, susadım de. Portakal suyu var mı diye sor."
+ },
+ {
+  "voice": "cook",
+  "text": "Sorry, we haven't got any juice. We've got milk."
+ },
+ {
+  "voice": "alya",
+  "text": "OK. Can I have some milk, please?"
+ },
+ {
+  "voice": "tr",
+  "text": "Tamam de ve kibarca süt iste."
+ },
+ {
+  "voice": "cook",
+  "text": "Here you are. Enjoy your lunch!"
+ },
+ {
+  "voice": "alya",
+  "text": "Thank you very much! It's yummy!"
+ },
+ {
+  "voice": "tr",
+  "text": "Çok teşekkür et. Çok lezzetli olduğunu söyle."
+ },
+ {
+  "voice": "alya",
+  "text": "Today is Monday."
+ },
+ {
+  "voice": "alya",
+  "text": "I go swimming on Mondays."
+ },
+ {
+  "voice": "alya",
+  "text": "I play tennis on Wednesdays."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite lesson is English."
+ },
+ {
+  "voice": "alya",
+  "text": "I ride my bike in the park."
+ },
+ {
+  "voice": "alya",
+  "text": "I don't go to school on Sundays."
+ },
+ {
+  "voice": "alya",
+  "text": "What do you do on Saturdays?"
+ },
+ {
+  "voice": "alya",
+  "text": "See you tomorrow!"
+ },
+ {
+  "voice": "alya",
+  "text": "I watch TV on Fridays."
+ },
+ {
+  "voice": "alya",
+  "text": "On Mondays I go swimming."
+ },
+ {
+  "voice": "tr",
+  "text": "Pazartesileri ne yaparsın?"
+ },
+ {
+  "voice": "alya",
+  "text": "On Saturdays I play with my friends."
+ },
+ {
+  "voice": "tr",
+  "text": "Cumartesileri ne yaparsın?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite lesson is Maths."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğin ders ne?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite day is Sunday because I visit my grandma."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğin gün hangisi? Neden?"
+ },
+ {
+  "voice": "en",
+  "text": "What do you do on Mondays?"
+ },
+ {
+  "voice": "en",
+  "text": "What do you do on Wednesdays?"
+ },
+ {
+  "voice": "en",
+  "text": "What do you do on Fridays?"
+ },
+ {
+  "voice": "en",
+  "text": "What do you do on Saturdays?"
+ },
+ {
+  "voice": "en",
+  "text": "What do you do on Sundays?"
+ },
+ {
+  "voice": "alya",
+  "text": "I play football on Wednesdays."
+ },
+ {
+  "voice": "alya",
+  "text": "I play with my friends on Saturdays."
+ },
+ {
+  "voice": "en",
+  "text": "What day is it today?"
+ },
+ {
+  "voice": "alya",
+  "text": "Today is Monday. I go swimming on Mondays."
+ },
+ {
+  "voice": "alya",
+  "text": "I play with my friends. We play football."
+ },
+ {
+  "voice": "en",
+  "text": "What's your favourite lesson?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite lesson is English. I like my teacher."
+ },
+ {
+  "voice": "en",
+  "text": "Do you go to school on Sundays?"
+ },
+ {
+  "voice": "alya",
+  "text": "No, I don't. I sleep and play."
+ },
+ {
+  "voice": "en",
+  "text": "When do you watch TV?"
+ },
+ {
+  "voice": "alya",
+  "text": "I watch TV on Fridays. I like cartoons."
+ },
+ {
+  "voice": "leo",
+  "text": "Hi, Alya! It's Leo. What day is it today?"
+ },
+ {
+  "voice": "alya",
+  "text": "Hi, Leo! Today is Friday."
+ },
+ {
+  "voice": "tr",
+  "text": "Leo’ya selam ver. Bugün cuma de."
+ },
+ {
+  "voice": "leo",
+  "text": "What do you do on Saturdays?"
+ },
+ {
+  "voice": "alya",
+  "text": "I play tennis on Saturdays. What about you?"
+ },
+ {
+  "voice": "tr",
+  "text": "Cumartesileri tenis oynadığını söyle. Ya sen, diye sor."
+ },
+ {
+  "voice": "leo",
+  "text": "I play football. Do you go swimming?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I do. I go swimming on Mondays."
+ },
+ {
+  "voice": "tr",
+  "text": "Evet de. Hangi gün yüzmeye gittiğini söyle."
+ },
+ {
+  "voice": "leo",
+  "text": "What's your favourite day?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite day is Sunday. I visit my grandma."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğin gün pazar. O gün kimi ziyaret ediyorsun?"
+ },
+ {
+  "voice": "leo",
+  "text": "Nice! See you on Monday!"
+ },
+ {
+  "voice": "alya",
+  "text": "See you on Monday, Leo! Bye!"
+ },
+ {
+  "voice": "tr",
+  "text": "Pazartesi görüşürüz de ve vedalaş."
+ },
+ {
+  "voice": "alya",
+  "text": "This is my room."
+ },
+ {
+  "voice": "alya",
+  "text": "My bag is under the table."
+ },
+ {
+  "voice": "alya",
+  "text": "The cat is in the box!"
+ },
+ {
+  "voice": "alya",
+  "text": "Whose ball is this?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's mine. It isn't yours."
+ },
+ {
+  "voice": "alya",
+  "text": "These are my books."
+ },
+ {
+  "voice": "alya",
+  "text": "My bike is old, but my kite is new."
+ },
+ {
+  "voice": "alya",
+  "text": "I don't know. Let's look!"
+ },
+ {
+  "voice": "alya",
+  "text": "The cat is in the box."
+ },
+ {
+  "voice": "alya",
+  "text": "In my room, I've got a clock and two books."
+ },
+ {
+  "voice": "tr",
+  "text": "Odanda neler var?"
+ },
+ {
+  "voice": "alya",
+  "text": "My bag is lilac. It's on the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Çantan nasıl? Rengi ne, nerede?"
+ },
+ {
+  "voice": "alya",
+  "text": "My bike is new, but my ball is old."
+ },
+ {
+  "voice": "tr",
+  "text": "Neyin yeni, neyin eski?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite toy is my teddy bear. It's brown."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğin oyuncak ne?"
+ },
+ {
+  "voice": "en",
+  "text": "Where is the cat?"
+ },
+ {
+  "voice": "en",
+  "text": "Where is the ball?"
+ },
+ {
+  "voice": "en",
+  "text": "What colour is the bag?"
+ },
+ {
+  "voice": "en",
+  "text": "What toys can you see?"
+ },
+ {
+  "voice": "en",
+  "text": "Do you like this room?"
+ },
+ {
+  "voice": "alya",
+  "text": "The cat is on the table."
+ },
+ {
+  "voice": "alya",
+  "text": "The ball is under the table."
+ },
+ {
+  "voice": "alya",
+  "text": "The bag is lilac."
+ },
+ {
+  "voice": "alya",
+  "text": "I can see a robot and a teddy bear."
+ },
+ {
+  "voice": "alya",
+  "text": "I like this room."
+ },
+ {
+  "voice": "en",
+  "text": "What's in your room?"
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a bed, a table and a clock."
+ },
+ {
+  "voice": "en",
+  "text": "Where is your bag?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's under the table. It's lilac."
+ },
+ {
+  "voice": "en",
+  "text": "What's your favourite toy?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite toy is my kite. It's new."
+ },
+ {
+  "voice": "en",
+  "text": "Is your bike new or old?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's old, but I like it."
+ },
+ {
+  "voice": "en",
+  "text": "What's your favourite animal?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite animal is the cat. Cats are funny."
+ },
+ {
+  "voice": "mia",
+  "text": "Hi, Alya! Are you OK?"
+ },
+ {
+  "voice": "alya",
+  "text": "No, I'm not. Where's my cat?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır, iyi değilim de. Kedinin nerede olduğunu sor."
+ },
+ {
+  "voice": "mia",
+  "text": "I don't know. Is it under the table?"
+ },
+ {
+  "voice": "alya",
+  "text": "No, it isn't. It isn't on the bed."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır, değil de. Yatağın üstünde de olmadığını söyle."
+ },
+ {
+  "voice": "mia",
+  "text": "Whose box is this?"
+ },
+ {
+  "voice": "alya",
+  "text": "It's mine. Let's look in the box!"
+ },
+ {
+  "voice": "tr",
+  "text": "Benim de. Kutunun içine bakalım de."
+ },
+ {
+  "voice": "mia",
+  "text": "Look! I can see two ears!"
+ },
+ {
+  "voice": "alya",
+  "text": "Here's my cat! It's in the box!"
+ },
+ {
+  "voice": "tr",
+  "text": "İşte kedim de. Kedinin kutunun içinde olduğunu söyle."
+ },
+ {
+  "voice": "mia",
+  "text": "It's very funny! What's your favourite animal?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite animal is the cat!"
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğin hayvanın kedi olduğunu söyle."
+ },
+ {
+  "voice": "alya",
+  "text": "Excuse me. Can you help me, please?"
+ },
+ {
+  "voice": "alya",
+  "text": "We're lost!"
+ },
+ {
+  "voice": "alya",
+  "text": "Where is the park?"
+ },
+ {
+  "voice": "alya",
+  "text": "I'm tired and thirsty."
+ },
+ {
+  "voice": "alya",
+  "text": "Are you OK?"
+ },
+ {
+  "voice": "alya",
+  "text": "Don't be scared. Come with me!"
+ },
+ {
+  "voice": "alya",
+  "text": "I've got an idea!"
+ },
+ {
+  "voice": "alya",
+  "text": "Can you say it again, please?"
+ },
+ {
+  "voice": "alya",
+  "text": "Can you help me, please?"
+ },
+ {
+  "voice": "alya",
+  "text": "Today I'm happy, but I'm tired."
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün nasıl hissediyorsun?"
+ },
+ {
+  "voice": "alya",
+  "text": "I'm happy when I play with my friends."
+ },
+ {
+  "voice": "tr",
+  "text": "Ne zaman mutlu olursun?"
+ },
+ {
+  "voice": "alya",
+  "text": "I'm scared of spiders."
+ },
+ {
+  "voice": "tr",
+  "text": "Neden korkarsın?"
+ },
+ {
+  "voice": "alya",
+  "text": "Can you open my bag, please?"
+ },
+ {
+  "voice": "tr",
+  "text": "Birinden yardım iste."
+ },
+ {
+  "voice": "en",
+  "text": "What can you see?"
+ },
+ {
+  "voice": "en",
+  "text": "Is Mia happy?"
+ },
+ {
+  "voice": "en",
+  "text": "How does Alya feel?"
+ },
+ {
+  "voice": "en",
+  "text": "How does Leo feel?"
+ },
+ {
+  "voice": "en",
+  "text": "Where is the duck?"
+ },
+ {
+  "voice": "alya",
+  "text": "I can see a lake and trees."
+ },
+ {
+  "voice": "alya",
+  "text": "Mia is sad. She isn't OK."
+ },
+ {
+  "voice": "alya",
+  "text": "Alya is thirsty."
+ },
+ {
+  "voice": "alya",
+  "text": "Leo is very happy."
+ },
+ {
+  "voice": "alya",
+  "text": "The duck is in the mud."
+ },
+ {
+  "voice": "en",
+  "text": "How do you feel today?"
+ },
+ {
+  "voice": "alya",
+  "text": "I'm happy, but I'm hungry."
+ },
+ {
+  "voice": "en",
+  "text": "You're lost. What do you say?"
+ },
+ {
+  "voice": "alya",
+  "text": "Excuse me. I'm lost. Can you help me, please?"
+ },
+ {
+  "voice": "en",
+  "text": "Your friend falls down. What do you say?"
+ },
+ {
+  "voice": "alya",
+  "text": "Are you OK? I can help you."
+ },
+ {
+  "voice": "en",
+  "text": "You don't understand me. What do you say?"
+ },
+ {
+  "voice": "alya",
+  "text": "Sorry, I don't understand. Can you say it again, please?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you scared of spiders?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I am. I don't like spiders."
+ },
+ {
+  "voice": "mia",
+  "text": "Alya! Where's the park?"
+ },
+ {
+  "voice": "alya",
+  "text": "I don't know. We're lost!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bilmiyorum de. Kaybolduğunuzu söyle."
+ },
+ {
+  "voice": "mia",
+  "text": "Oh no! I'm scared."
+ },
+ {
+  "voice": "tr",
+  "text": "Korkma de. Seninle gelmesini söyle."
+ },
+ {
+  "voice": "mia",
+  "text": "Ouch! My leg!"
+ },
+ {
+  "voice": "alya",
+  "text": "Are you OK? Can you stand up?"
+ },
+ {
+  "voice": "tr",
+  "text": "İyi misin diye sor. Ayağa kalkabilir mi, sor."
+ },
+ {
+  "voice": "mia",
+  "text": "Yes, I can. Thank you. I'm thirsty."
+ },
+ {
+  "voice": "alya",
+  "text": "Here you are. I've got some water."
+ },
+ {
+  "voice": "tr",
+  "text": "Buyur de. Biraz suyun olduğunu söyle."
+ },
+ {
+  "voice": "mia",
+  "text": "Look! I can see the park!"
+ },
+ {
+  "voice": "alya",
+  "text": "Yippee! We aren't lost now!"
+ },
+ {
+  "voice": "tr",
+  "text": "Çok sevin. Artık kayıp olmadığınızı söyle."
+ },
+ {
+  "voice": "alya",
+  "text": "Hello, everybody! Welcome to my show!"
+ },
+ {
+  "voice": "alya",
+  "text": "My name is Alya and I'm seven years old."
+ },
+ {
+  "voice": "alya",
+  "text": "I love my family and my friends."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite food is pizza, but I like salad too."
+ },
+ {
+  "voice": "alya",
+  "text": "I go swimming on Mondays and I play tennis on Saturdays."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a cat. It's always in the box!"
+ },
+ {
+  "voice": "alya",
+  "text": "I can speak English!"
+ },
+ {
+  "voice": "alya",
+  "text": "Thank you very much! Goodbye!"
+ },
+ {
+  "voice": "alya",
+  "text": "My name is Alya and I’m seven years old."
+ },
+ {
+  "voice": "alya",
+  "text": "Hello! My name is Alya and I like tennis."
+ },
+ {
+  "voice": "tr",
+  "text": "Kendini tanıt."
+ },
+ {
+  "voice": "alya",
+  "text": "I like pizza and swimming, but I don’t like onions."
+ },
+ {
+  "voice": "tr",
+  "text": "Neleri sever, neyi sevmezsin?"
+ },
+ {
+  "voice": "alya",
+  "text": "On Sundays I eat cake with my grandma."
+ },
+ {
+  "voice": "tr",
+  "text": "Pazar günleri kiminle ne yaparsın?"
+ },
+ {
+  "voice": "alya",
+  "text": "I can swim and I can ride a bike."
+ },
+ {
+  "voice": "tr",
+  "text": "Neler yapabilirsin?"
+ },
+ {
+  "voice": "en",
+  "text": "Tell me about you!"
+ },
+ {
+  "voice": "alya",
+  "text": "My name is Alya. I'm seven. I like tennis and cats."
+ },
+ {
+  "voice": "en",
+  "text": "Tell me about your family!"
+ },
+ {
+  "voice": "alya",
+  "text": "I love my family. My dad is funny. I visit my grandma on Sundays."
+ },
+ {
+  "voice": "en",
+  "text": "Tell me about your week!"
+ },
+ {
+  "voice": "alya",
+  "text": "I go to school. I go swimming on Mondays. My favourite day is Saturday."
+ },
+ {
+  "voice": "en",
+  "text": "Tell me about your favourite food!"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite food is pizza. It's yummy. I eat pizza with my friends."
+ },
+ {
+  "voice": "en",
+  "text": "Tell me about your room!"
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a bed and a table. My bag is on the table. I like my room."
+ },
+ {
+  "voice": "momo",
+  "text": "Hello! I'm Momo. I'm a monster! Who are you?"
+ },
+ {
+  "voice": "alya",
+  "text": "Hello, Momo! My name is Alya. I'm seven."
+ },
+ {
+  "voice": "tr",
+  "text": "Momo’ya selam ver. Adını ve yaşını söyle."
+ },
+ {
+  "voice": "momo",
+  "text": "Are you scared?"
+ },
+ {
+  "voice": "alya",
+  "text": "No, I'm not. You're funny!"
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır de. Momo’ya komik olduğunu söyle."
+ },
+ {
+  "voice": "momo",
+  "text": "I'm hungry! Have you got any food?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I have. I've got a sandwich and an apple."
+ },
+ {
+  "voice": "tr",
+  "text": "Evet, var de. Sandviçin ve elman olduğunu söyle."
+ },
+ {
+  "voice": "momo",
+  "text": "Yummy! What's your favourite food?"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite food is pizza. Do you like pizza?"
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğin yemeği söyle. Momo pizza sever mi, sor."
+ },
+ {
+  "voice": "momo",
+  "text": "Yes, I do! What do you do on Saturdays?"
+ },
+ {
+  "voice": "alya",
+  "text": "I play with my friends. Come with me!"
+ },
+ {
+  "voice": "tr",
+  "text": "Arkadaşlarınla oynadığını söyle. Onu da çağır."
+ },
+ {
+  "voice": "momo",
+  "text": "Great! You're my best friend!"
+ },
+ {
+  "voice": "alya",
+  "text": "Thank you, Momo! Goodbye, everybody!"
+ },
+ {
+  "voice": "tr",
+  "text": "Momo’ya teşekkür et. Seyircilere veda et."
+ },
+ {
+  "voice": "tr",
+  "text": "Ses odasındasın. Önce dinle. Sonra benimle aynı anda söyle. En sonda tek başına söyle ve kendini dinle."
+ },
+ {
+  "voice": "tr",
+  "text": "Cümledeki kelimeler yavaş yavaş kaybolacak. Üçüncü turda sadece resim kalacak. Cümlenin hepsini sen söyle!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bu cümleler seni anlatıyor. Cümleyi kendi bilgilerinle tamamla. İki farklı cümle kur!"
+ },
+ {
+  "voice": "tr",
+  "text": "Resme bak ve gördüklerini anlat. Üç kez anlatacaksın. Her seferinde daha kolay olacak!"
+ },
+ {
+  "voice": "tr",
+  "text": "Soruyu sadece duyacaksın. Beş saniye düşün, sonra konuş. Bir cümle söyleyince durma, bir cümle daha ekle!"
+ },
+ {
+  "voice": "tr",
+  "text": "Oyun zamanı! Önce metne bakarak prova yap. Sonra metin olmadan oyna. En sonunda perde açılacak!"
+ },
+ {
+  "voice": "alya",
+  "text": "I don't know the word."
+ },
+ {
+  "voice": "tr",
+  "text": "Tiyatroya hoş geldin Alya! Yedi gün prova yapacağız. Yedinci gün büyük gala var!"
+ },
+ {
+  "voice": "tr",
+  "text": "Perde açılıyor! Şimdi arkana yaslan ve kendi oyununu dinle."
+ },
+ {
+  "voice": "tr",
+  "text": "Bravo Alya! Bugünkü provan bitti. Harika konuştun!"
+ },
+ {
+  "voice": "tr",
+  "text": "Seni duyamadım. Biraz daha yüksek sesle söyler misin?"
+ }
+]
