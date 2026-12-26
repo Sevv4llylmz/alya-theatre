@@ -58,7 +58,7 @@ export function Checked({ text, mine, children }: { text: string; mine: Blob | n
     <>
       <span className="chk">
         {res.map((w, i) => (
-          <span key={i} className={'chk-w ' + (/^(alya|mia|leo|momo|neşe)\b/i.test(w.text) ? '' : w.mark)}>
+          <span key={i} className={'chk-w ' + (/^(alya|mia|leo|momo|neşe)\b/i.test(w.text) ? '' : 'm-' + w.mark)}>
             {w.text}
           </span>
         ))}
