@@ -160,11 +160,10 @@ export async function playRec(b: Blob | null) {
 }
 
 // ------------------------------------------------------------------ one sound file for the teacher
-export const sceneKey = (day: number) => `${day}:scene`
 export const qaKey = (day: number, i: number) => `${day}:qa:${i}`
 export const playKey = (day: number, i: number) => `${day}:play:${i}`
 
-/** picture talk, then every question with her answer, then the whole play */
+/** every question with her answer, then the whole play */
 export async function dayFile(day: number): Promise<File | null> {
   const D = DAYS[day - 1]
   const parts: { b: AudioBuffer; gain: number }[] = []
@@ -181,7 +180,6 @@ export async function dayFile(day: number): Promise<File | null> {
     const b = clipBuf(v, t)
     if (b) parts.push({ b, gain: 1 })
   }
-  await mine(sceneKey(day))
   for (let i = 0; i < D.qa.length; i++)
     if (await kept(qaKey(day, i))) {
       clip('en', D.qa[i].q.en)
@@ -197,11 +195,6 @@ export async function dayFile(day: number): Promise<File | null> {
     }
   if (!hers) return null
   return toWav(parts, `Alya-${day}-gun.wav`)
-}
-/** only what she said about the picture, as a file WhatsApp can play */
-export async function sceneFile(day: number, rec: Blob): Promise<File | null> {
-  const b = await decode(rec)
-  return b && toWav([{ b, gain: Math.min(8, 0.75 / (peakOf(b) || 1)) }], `Alya-${day}-gun-resim.wav`)
 }
 async function toWav(parts: { b: AudioBuffer; gain: number }[], name: string) {
   const RATE = 16000

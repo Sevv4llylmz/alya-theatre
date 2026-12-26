@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Eye, Mic, Play as PlayIcon, RotateCcw, Share2, Volume2 } from 'lucide-react'
+import { ArrowRight, Eye, Mic, RotateCcw, Volume2 } from 'lucide-react'
 import { play, sfx, stop } from './audio'
 import { UI, plain, type Day, type Turn } from './content'
 import { After, Checked, Karaoke, Rec, Rescue, Stage } from './parts'
-import { kept, playKey, playRec, qaKey, sceneFile, sceneKey, send } from './rec'
+import { kept, playKey, playRec, qaKey } from './rec'
 import { img } from './ui'
 
 export interface StepProps {
@@ -253,28 +253,16 @@ export function MineStep({ day, at, go, done }: StepProps) {
   )
 }
 
-// ------------------------------------------------------------------ 4 the picture: her answers go to the teacher
+// ------------------------------------------------------------------ 4 the picture: answered to the teacher on mum's phone
 export function SceneStep({ day, done }: StepProps) {
   const s = day.scene
-  const [mine, setMine] = useState<Blob | null>(null)
-  const [said, setSaid] = useState(false)
-  const [file, setFile] = useState<File | null>(null)
-  const [sent, setSent] = useState(false)
-  const [first, setFirst] = useState<Blob | null>(null)
-  useEffect(() => {
-    if (day.n === 7) void kept(sceneKey(1)).then(setFirst)
-    return stop
-  }, [day.n])
-  // the file is made ahead: the tablet only opens its share window straight from a touch
-  useEffect(() => {
-    let on = true
-    setFile(null)
-    if (mine) void sceneFile(day.n, mine).then((f) => on && setFile(f))
-    return () => void (on = false)
-  }, [mine, day.n])
+  useEffect(() => stop, [])
   return (
     <div className="card3 scenecard">
-      <h3 className="ask">Sorulara İngilizce cevap ver ve kaydını öğretmenine WhatsApp’tan gönder.</h3>
+      <h3 className="ask">
+        Sorulara İngilizce cevap ver. Cevaplarını annenin telefonundan öğretmenine WhatsApp’ta sesli mesaj olarak gönder.
+        <small>{day.n}. günün resmi</small>
+      </h3>
       <div className="sceneside">
         <Stage bg={s.bg} items={s.items} />
         <div className="hints">
@@ -287,33 +275,8 @@ export function SceneStep({ day, done }: StepProps) {
         </div>
       </div>
       <div className="foot">
-        {!said ? (
-          <>
-            <Rescue />
-            <Rec day={day.n} label="Cevaplarımı kaydet" keepAs={sceneKey(day.n)} onDone={(b) => { setMine(b); setSaid(true); setSent(false); sfx('good') }} />
-          </>
-        ) : (
-          <>
-            {mine ? (
-              <>
-                <button className="btn btn-lav" onClick={() => void playRec(mine)}>Kendimi dinle</button>
-                <button className={'btn btn-orange' + (sent ? '' : ' glow')} disabled={!file} onClick={() => { if (file) { void send(file); setSent(true) } }}>
-                  <Share2 size={22} /> {file ? 'WhatsApp’tan öğretmenime gönder' : 'Kayıt hazırlanıyor…'}
-                </button>
-              </>
-            ) : (
-              <span className="note">Mikrofon kapalı: WhatsApp’tan öğretmenine sesli mesajla cevap ver.</span>
-            )}
-            {day.n === 7 && first && mine && (
-              <button className="btn btn-sun" onClick={async () => { if (await playRec(first)) await playRec(mine) }}>
-                <PlayIcon size={22} /> 1. gün ve bugün
-              </button>
-            )}
-            <button className="btn btn-cream" onClick={() => { stop(); setMine(null); setSaid(false) }}><RotateCcw size={22} /> Tekrar anlat</button>
-            <button className="btn btn-teal" onClick={() => { stop(); done() }}>Devam <ArrowRight size={24} /></button>
-            {sent && !matchMedia('(pointer: coarse)').matches && <span className="note">Kayıt indirildi. WhatsApp’ta dosyayı öğretmenine gönder.</span>}
-          </>
-        )}
+        <Rescue />
+        <button className="btn btn-teal" onClick={() => { stop(); sfx('good'); done() }}>Devam <ArrowRight size={24} /></button>
       </div>
     </div>
   )

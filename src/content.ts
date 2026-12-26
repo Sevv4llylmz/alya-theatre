@@ -536,7 +536,7 @@ export const STEPS: { title: string; tr: string }[] = [
   { title: 'Ses odası', tr: reg('tr', 'Ses odasındasın. Önce dinle. Sonra benimle aynı anda söyle. En sonda tek başına söyle ve kendini dinle.') },
   { title: 'Kaybolan replikler', tr: reg('tr', 'Cümledeki kelimeler yavaş yavaş kaybolacak. Üçüncü turda sadece resim kalacak. Cümlenin hepsini sen söyle!') },
   { title: 'Benim cümlem', tr: reg('tr', 'Bu cümleler seni anlatıyor. Cümleyi kendi bilgilerinle tamamla. İki farklı cümle kur!') },
-  { title: 'Resmi anlat', tr: reg('tr', 'Resme bak ve soruları dinle. Sorulara İngilizce cevap ver ve konuşmanı kaydet. Sonra kaydını öğretmenine WhatsApp’tan gönder!') },
+  { title: 'Resmi anlat', tr: reg('tr', 'Resme bak ve soruları dinle. Sorulara İngilizce cevap ver. Cevaplarını annenin telefonundan öğretmenine WhatsApp’ta sesli mesaj olarak gönder!') },
   { title: 'Sahnede sorular', tr: reg('tr', 'Soruyu sadece duyacaksın. Beş saniye düşün, sonra konuş. Bir cümle söyleyince durma, bir cümle daha ekle!') },
   { title: 'Tiyatro oyunu', tr: reg('tr', 'Oyun zamanı! Önce metne bakarak prova yap. Sonra metin olmadan oyna. En sonunda perde açılacak!') },
 ]

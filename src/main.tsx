@@ -7,7 +7,7 @@ import { loadAll, play, sfx, stop } from './audio'
 import { startCheck, useCheckProgress } from './check/checker'
 import { DAYS, STEPS, UI, type Day } from './content'
 import { Rec, tally } from './parts'
-import { dayFile, kept, playKey, playRec, sceneKey, send } from './rec'
+import { dayFile, kept, playKey, playRec, send } from './rec'
 import { MineStep, PlayStep, Questions, SceneStep, Shadow, Show, Vanish, type StepProps } from './steps'
 import { img, read, useSaved } from './ui'
 
@@ -235,18 +235,18 @@ function End({ day, home, watch }: { day: Day; home: () => void; watch: () => vo
 }
 
 function Records({ home, watch }: { home: () => void; watch: (n: number) => void }) {
-  const [have, setHave] = useState<Record<number, { scene: boolean; play: boolean }>>({})
+  const [have, setHave] = useState<Record<number, { play: boolean }>>({})
   useEffect(() => {
     void Promise.all(
       DAYS.map(async (d) => {
         const own = d.play.turns.flatMap((t, i) => (t.who === 'alya' ? [i] : []))
         const p = await Promise.all(own.map((i) => kept(playKey(d.n, i))))
-        return [d.n, { scene: !!(await kept(sceneKey(d.n))), play: p.some(Boolean) }] as const
+        return [d.n, { play: p.some(Boolean) }] as const
       }),
     ).then((x) => setHave(Object.fromEntries(x)))
     return stop
   }, [])
-  const any = Object.values(have).some((h) => h.scene || h.play)
+  const any = Object.values(have).some((h) => h.play)
   return (
     <div className="screen">
       <header className="top panel">
@@ -254,12 +254,11 @@ function Records({ home, watch }: { home: () => void; watch: (n: number) => void
         <h2>Kayıtlarım</h2>
       </header>
       <main className="panel stepbox records">
-        {!any && <p className="note bigger"><Mic /> Henüz kayıt yok. Bir günün “Resmi anlat”, “Sahnede sorular” ve “Tiyatro oyunu” bölümlerinde konuşunca burada görünür.</p>}
-        {DAYS.filter((d) => have[d.n]?.scene || have[d.n]?.play).map((d) => (
+        {!any && <p className="note bigger"><Mic /> Henüz kayıt yok. Bir günün “Sahnede sorular” ve “Tiyatro oyunu” bölümlerinde konuşunca burada görünür.</p>}
+        {DAYS.filter((d) => have[d.n]?.play).map((d) => (
           <div className="rrow" key={d.n}>
             <img src={img(d.pic)} alt="" />
             <span className="rname"><b>{d.n}. gün</b> {d.title}</span>
-            <button className="btn btn-lav" disabled={!have[d.n].scene} onClick={() => void kept(sceneKey(d.n)).then(playRec)}><PlayIcon size={20} /> Resim</button>
             <button className="btn btn-lav" disabled={!have[d.n].play} onClick={() => watch(d.n)}><PlayIcon size={20} /> Oyun</button>
             <SendBtn n={d.n} />
           </div>
