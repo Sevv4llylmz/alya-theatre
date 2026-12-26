@@ -284,29 +284,40 @@ export function SceneStep({ day, done }: StepProps) {
 
 // ------------------------------------------------------------------ 5 questions on the stage: heard, not read
 export function Questions({ day, at, go, done }: StepProps) {
-  const { q, model } = day.qa[at]
-  const [ph, setPh] = useState<'ask' | 'think' | 'talk' | 'after'>('ask')
-  const [left, setLeft] = useState(5)
+  const { q, model, wrong } = day.qa[at]
+  const answer = plain(model.en)
+  // the right answer moves from place to place, but stays put for one question
+  const opts: string[] = [...wrong]
+  opts.splice((day.n + at * 2) % 3, 0, answer)
+  const [ph, setPh] = useState<'ask' | 'pick' | 'say' | 'after'>('ask')
+  const [tried, setTried] = useState<string[]>([])
   const [mine, setMine] = useState<Blob | null>(null)
   const [turn, setTurn] = useState(0)
-  const skip = useRun(
+  useEffect(() => {
+    setTried([])
+    setMine(null)
+  }, [at])
+  useRun(
     async (ok) => {
       setPh('ask')
       await sleep(500)
       if (!ok()) return
       await play('en', q.en)
-      if (!ok()) return
-      setPh('think')
-      for (let s = 5; s > 0; s--) {
-        setLeft(s)
-        await sleep(1000)
-        if (!ok()) return
-      }
-      setPh('talk')
+      if (ok()) setPh('pick')
     },
     [at, turn],
   )
+  const choose = (o: string) => {
+    if (o === answer) {
+      sfx('good')
+      setPh('say')
+    } else {
+      sfx('pop')
+      setTried([...tried, o])
+    }
+  }
   const next = () => (at + 1 < day.qa.length ? go(at + 1) : done())
+  const solved = ph === 'say' || ph === 'after'
   return (
     <div className="card3">
       <Dots n={day.qa.length} at={at} />
@@ -314,37 +325,48 @@ export function Questions({ day, at, go, done }: StepProps) {
         bg="bg/tiyatro-yatay"
         className="grow"
         items={[
-          { k: ph === 'ask' ? 'teacher/talk' : 'teacher/happy', x: ph === 'after' ? 13 : 28, h: 62, b: 10 },
-          { k: ph === 'think' ? 'alya/think' : ph === 'ask' ? 'alya/listen' : ph === 'talk' ? 'alya/talk' : 'alya/happy', x: ph === 'after' ? 87 : 70, h: 56, b: 10 },
+          { k: ph === 'ask' ? 'teacher/talk' : 'teacher/happy', x: solved ? 13 : 28, h: 62, b: 10 },
+          { k: ph === 'pick' ? 'alya/think' : ph === 'ask' ? 'alya/listen' : ph === 'say' ? 'alya/talk' : 'alya/happy', x: solved ? 87 : 70, h: 56, b: 10 },
         ]}
       >
         <div className="stagemsg">
           {ph === 'ask' && <span className="pill">Dinle…</span>}
-          {ph === 'think' && <span className="think" style={{ '--p': left / 5 } as React.CSSProperties}><b>{left}</b> Düşün</span>}
-          {ph === 'talk' && <span className="pill go">Sıra sende! En az iki cümle söyle.</span>}
-          {ph === 'after' && (
+          {ph === 'pick' && <span className="pill go">Hangisi doğru cevap?</span>}
+          {solved && (
             <span className="qashow">
               <b>{q.en}</b>
               <i>{q.tr}</i>
-              <em>{model.en}</em>
+              <Checked text={answer} mine={ph === 'after' ? mine : null}>
+                <em>{model.en}</em>
+              </Checked>
               <i>{model.tr}</i>
             </span>
           )}
         </div>
       </Stage>
       <div className="foot">
+        {ph === 'pick' && (
+          <div className="opts">
+            {opts.map((o) => (
+              <button key={o} className={'opt' + (tried.includes(o) ? ' no' : '')} disabled={tried.includes(o)} onClick={() => choose(o)}>
+                {o}
+              </button>
+            ))}
+          </div>
+        )}
         {ph === 'after' ? (
-          <After mine={mine} model={model} again={() => setPh('talk')} next={next} />
+          <After mine={mine} model={model} again={() => setPh('say')} next={next} />
         ) : (
           <>
-            <button className="btn btn-cream" onClick={() => setTurn(turn + 1)}>
+            <button className="btn btn-cream" onClick={() => (ph === 'say' ? void play('en', q.en) : setTurn(turn + 1))} disabled={ph === 'ask'}>
               <Volume2 size={22} /> Can you say it again, please?
             </button>
-            <Rescue />
-            {ph === 'think' ? (
-              <button className="btn btn-orange recbtn" onClick={() => { skip(); setPh('talk') }}><Mic size={30} /> Hazırım!</button>
-            ) : (
-              <Rec key={at + '-' + turn} day={day.n} disabled={ph === 'ask'} keepAs={qaKey(day.n, at)} onDone={(b) => { setMine(b); setPh('after'); sfx('good'); void play('alya', model.en) }} />
+            {ph === 'pick' && tried.length > 0 && <span className="note">Bir daha düşün, soruyu tekrar dinleyebilirsin.</span>}
+            {ph === 'say' && (
+              <>
+                <span className="note">Doğru! Şimdi cümleyi sesli söyle.</span>
+                <Rec key={at} day={day.n} keepAs={qaKey(day.n, at)} onDone={(b) => { setMine(b); setPh('after'); sfx('good') }} />
+              </>
             )}
           </>
         )}

@@ -215,3 +215,10 @@ button:focus-visible { outline: 4px solid #4a3a7a; outline-offset: 2px; }
   .scenecard .hints .idea { width: 100%; }
 }
 .scenecard .ask small { display: block; font-size: .6em; color: #5c4c8c; }
+/* three answers to choose from */
+.opts { flex-basis: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.opt { font: 600 clamp(18px, 2.1vw, 27px)/1.25 var(--font-display); background: #fff; border: 4px solid #a996cd; border-radius: 22px; padding: 10px 14px; cursor: pointer; color: #3b2b63; }
+.opt.no { background: #ffd2a8; border-color: #e8a06a; color: #9c3d00; opacity: .65; }
+.qashow .chk { justify-content: center; font-size: 2em; }
+.qashow .chk-note { font-size: 1.2em; }
+@media (orientation: portrait) { .opts { grid-template-columns: 1fr; } }

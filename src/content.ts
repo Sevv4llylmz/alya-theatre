@@ -59,8 +59,10 @@ export interface Scene {
 export interface QA {
   q: Line
   model: Line
+  /** two answers that do not fit the question */
+  wrong: [string, string]
 }
-const Q = (q: Line, model: Line): QA => ({ q, model })
+const Q = (q: Line, model: Line, w1: string, w2: string): QA => ({ q, model, wrong: [w1, w2] })
 export type Who = 'alya' | 'mia' | 'leo' | 'gran' | 'momo' | 'cook'
 export interface Turn extends Line {
   who: Who
@@ -127,11 +129,11 @@ export const DAYS: Day[] = [
     ],
     scene: PARK,
     qa: [
-      Q(T("What's your name?", 'Adın ne?'), A("My name is Alya. What's your name?", 'Adım Alya. Senin adın ne?')),
-      Q(T('How old are you?', 'Kaç yaşındasın?'), A("I'm seven years old. How old are you?", 'Yedi yaşındayım. Sen kaç yaşındasın?')),
-      Q(T("What's your favourite colour?", 'En sevdiğin renk ne?'), A('My favourite colour is lilac. My bag is lilac.', 'En sevdiğim renk lila. Çantam lila.')),
-      Q(T('Do you like tennis?', 'Tenis sever misin?'), A("Yes, I do. It's my favourite sport.", 'Evet, severim. En sevdiğim spor.')),
-      Q(T('How are you today?', 'Bugün nasılsın?'), A("I'm very happy today. How are you?", 'Bugün çok mutluyum. Sen nasılsın?')),
+      Q(T("What's your name?", 'Adın ne?'), A("My name is Alya. What's your name?", 'Adım Alya. Senin adın ne?'), "I'm seven years old.", "My name is Mia's bag."),
+      Q(T('How old are you?', 'Kaç yaşındasın?'), A("I'm seven years old. How old are you?", 'Yedi yaşındayım. Sen kaç yaşındasın?'), 'My name is Alya.', 'I like seven apples.'),
+      Q(T("What's your favourite colour?", 'En sevdiğin renk ne?'), A('My favourite colour is lilac. My bag is lilac.', 'En sevdiğim renk lila. Çantam lila.'), "I'm fine, thank you.", "It's under the table."),
+      Q(T('Do you like tennis?', 'Tenis sever misin?'), A("Yes, I do. It's my favourite sport.", 'Evet, severim. En sevdiğim spor.'), "No, it isn't. It's a ball.", "I'm seven years old."),
+      Q(T('How are you today?', 'Bugün nasılsın?'), A("I'm very happy today. How are you?", 'Bugün çok mutluyum. Sen nasılsın?'), 'On Sundays I visit my grandma.', 'My name is Alya.'),
     ],
     play: {
       title: 'A New Friend',
@@ -192,11 +194,11 @@ export const DAYS: Day[] = [
       model: [A('This is my family.', 'Bu benim ailem.'), A('We are in the kitchen.', 'Mutfaktayız.'), A('My grandpa is old.', 'Dedem yaşlı.'), A("Mum's shirt is purple.", 'Annemin gömleği mor.'), A('We are happy.', 'Biz mutluyuz.')],
     },
     qa: [
-      Q(T("Who's your best friend?", 'En iyi arkadaşın kim?'), A("My best friend is Mia. She's seven.", 'En iyi arkadaşım Mia. Yedi yaşında.')),
-      Q(T('Have you got a brother or a sister?', 'Erkek ya da kız kardeşin var mı?'), A("No, I haven't. I've got a cat!", 'Hayır, yok. Bir kedim var!')),
-      Q(T("What's your mum's name?", 'Annenin adı ne?'), A('Her name is Ayşe. I love my mum.', 'Adı Ayşe. Annemi seviyorum.')),
-      Q(T('When do you visit your grandma?', 'Anneanneni ne zaman ziyaret edersin?'), A('I visit my grandma on Sundays. We eat cake.', 'Pazar günleri ziyaret ederim. Pasta yeriz.')),
-      Q(T('Is your dad funny?', 'Baban komik mi?'), A("Yes, he is. He's very funny.", 'Evet, öyle. Çok komik.')),
+      Q(T("Who's your best friend?", 'En iyi arkadaşın kim?'), A("My best friend is Mia. She's seven.", 'En iyi arkadaşım Mia. Yedi yaşında.'), 'I like pizza and cakes.', "It's on the table."),
+      Q(T('Have you got a brother or a sister?', 'Erkek ya da kız kardeşin var mı?'), A("No, I haven't. I've got a cat!", 'Hayır, yok. Bir kedim var!'), "Yes, I am. I'm hungry.", 'My bag is lilac.'),
+      Q(T("What's your mum's name?", 'Annenin adı ne?'), A('Her name is Ayşe. I love my mum.', 'Adı Ayşe. Annemi seviyorum.'), "I'm seven years old.", 'She likes swimming on Mondays.'),
+      Q(T('When do you visit your grandma?', 'Anneanneni ne zaman ziyaret edersin?'), A('I visit my grandma on Sundays. We eat cake.', 'Pazar günleri ziyaret ederim. Pasta yeriz.'), 'I visit my school.', "Yes, it is. It's a kite."),
+      Q(T('Is your dad funny?', 'Baban komik mi?'), A("Yes, he is. He's very funny.", 'Evet, öyle. Çok komik.'), "No, I haven't got a pen.", "He's under the bed."),
     ],
     play: {
       title: 'Grandma Is Here!',
@@ -255,11 +257,11 @@ export const DAYS: Day[] = [
       model: [A('I can see fruit and vegetables.', 'Meyve ve sebze görüyorum.'), A('The tomatoes are red.', 'Domatesler kırmızı.'), A('Mia has got a banana.', 'Mia’nın bir muzu var.'), A('I like oranges.', 'Portakal severim.'), A("I don't like onions.", 'Soğan sevmem.')],
     },
     qa: [
-      Q(T("What's your favourite food?", 'En sevdiğin yemek ne?'), A("My favourite food is pizza. It's yummy!", 'En sevdiğim yemek pizza. Çok lezzetli!')),
-      Q(T('Do you like vegetables?', 'Sebze sever misin?'), A("Yes, I do. I like carrots, but I don't like onions.", 'Evet, severim. Havuç severim ama soğan sevmem.')),
-      Q(T("What's in your lunchbox?", 'Beslenme çantanda ne var?'), A("I've got a sandwich and some juice.", 'Bir sandviçim ve biraz meyve suyum var.')),
-      Q(T('Are you thirsty?', 'Susadın mı?'), A('Yes, I am. Can I have some water, please?', 'Evet, susadım. Biraz su alabilir miyim, lütfen?')),
-      Q(T('Where do pears grow?', 'Armutlar nerede yetişir?'), A('Pears grow on trees. I like pears.', 'Armutlar ağaçta yetişir. Armut severim.')),
+      Q(T("What's your favourite food?", 'En sevdiğin yemek ne?'), A("My favourite food is pizza. It's yummy!", 'En sevdiğim yemek pizza. Çok lezzetli!'), 'My favourite colour is pizza.', "I'm seven years old."),
+      Q(T('Do you like vegetables?', 'Sebze sever misin?'), A("Yes, I do. I like carrots, but I don't like onions.", 'Evet, severim. Havuç severim ama soğan sevmem.'), "No, it isn't. It's a box.", 'I go swimming on Mondays.'),
+      Q(T("What's in your lunchbox?", 'Beslenme çantanda ne var?'), A("I've got a sandwich and some juice.", 'Bir sandviçim ve biraz meyve suyum var.'), "I've got a bike in the park.", "She's my grandma."),
+      Q(T('Are you thirsty?', 'Susadın mı?'), A('Yes, I am. Can I have some water, please?', 'Evet, susadım. Biraz su alabilir miyim, lütfen?'), 'Yes, I can. I can swim.', "No, it's my ball."),
+      Q(T('Where do pears grow?', 'Armutlar nerede yetişir?'), A('Pears grow on trees. I like pears.', 'Armutlar ağaçta yetişir. Armut severim.'), 'Pears are in my glasses.', 'I like my school.'),
     ],
     play: {
       title: 'Lunch, Please!',
@@ -320,11 +322,11 @@ export const DAYS: Day[] = [
       model: [A('I go swimming on Mondays.', 'Pazartesileri yüzmeye giderim.'), A('I play football on Wednesdays.', 'Çarşambaları futbol oynarım.'), A('I watch TV on Fridays.', 'Cumaları televizyon izlerim.'), A('I play with my friends on Saturdays.', 'Cumartesileri arkadaşlarımla oynarım.'), A('I visit my grandma on Sundays.', 'Pazarları anneannemi ziyaret ederim.')],
     },
     qa: [
-      Q(T('What day is it today?', 'Bugün günlerden ne?'), A('Today is Monday. I go swimming on Mondays.', 'Bugün pazartesi. Pazartesileri yüzmeye giderim.')),
-      Q(T('What do you do on Saturdays?', 'Cumartesileri ne yaparsın?'), A('I play with my friends. We play football.', 'Arkadaşlarımla oynarım. Futbol oynarız.')),
-      Q(T("What's your favourite lesson?", 'En sevdiğin ders ne?'), A('My favourite lesson is English. I like my teacher.', 'En sevdiğim ders İngilizce. Öğretmenimi severim.')),
-      Q(T('Do you go to school on Sundays?', 'Pazar günleri okula gider misin?'), A("No, I don't. I sleep and play.", 'Hayır, gitmem. Uyurum ve oynarım.')),
-      Q(T('When do you watch TV?', 'Ne zaman televizyon izlersin?'), A('I watch TV on Fridays. I like cartoons.', 'Cumaları televizyon izlerim. Çizgi film severim.')),
+      Q(T('What day is it today?', 'Bugün günlerden ne?'), A('Today is Monday. I go swimming on Mondays.', 'Bugün pazartesi. Pazartesileri yüzmeye giderim.'), "I'm happy today.", 'My favourite colour is lilac.'),
+      Q(T('What do you do on Saturdays?', 'Cumartesileri ne yaparsın?'), A('I play with my friends. We play football.', 'Arkadaşlarımla oynarım. Futbol oynarız.'), "I'm under the table.", "It's a new kite."),
+      Q(T("What's your favourite lesson?", 'En sevdiğin ders ne?'), A('My favourite lesson is English. I like my teacher.', 'En sevdiğim ders İngilizce. Öğretmenimi severim.'), 'My favourite food is chicken.', "No, I haven't got a cat."),
+      Q(T('Do you go to school on Sundays?', 'Pazar günleri okula gider misin?'), A("No, I don't. I sleep and play.", 'Hayır, gitmem. Uyurum ve oynarım.'), "Yes, it is. It's Monday.", 'I like milk and bananas.'),
+      Q(T('When do you watch TV?', 'Ne zaman televizyon izlersin?'), A('I watch TV on Fridays. I like cartoons.', 'Cumaları televizyon izlerim. Çizgi film severim.'), 'I watch it in my lunchbox.', 'My dad is very funny.'),
     ],
     play: {
       title: 'Leo Is Calling!',
@@ -386,11 +388,11 @@ export const DAYS: Day[] = [
       model: [A('The cat is on the table.', 'Kedi masanın üstünde.'), A('The ball is under the table.', 'Top masanın altında.'), A('The bag is lilac.', 'Çanta lila.'), A('I can see a robot and a teddy bear.', 'Bir robot ve bir oyuncak ayı görüyorum.'), A('I like this room.', 'Bu odayı seviyorum.')],
     },
     qa: [
-      Q(T("What's in your room?", 'Odanda ne var?'), A("I've got a bed, a table and a clock.", 'Bir yatağım, bir masam ve bir saatim var.')),
-      Q(T('Where is your bag?', 'Çantan nerede?'), A("It's under the table. It's lilac.", 'Masanın altında. Lila renkli.')),
-      Q(T("What's your favourite toy?", 'En sevdiğin oyuncak ne?'), A("My favourite toy is my kite. It's new.", 'En sevdiğim oyuncak uçurtmam. Yeni.')),
-      Q(T('Is your bike new or old?', 'Bisikletin yeni mi, eski mi?'), A("It's old, but I like it.", 'Eski ama onu seviyorum.')),
-      Q(T("What's your favourite animal?", 'En sevdiğin hayvan ne?'), A('My favourite animal is the cat. Cats are funny.', 'En sevdiğim hayvan kedi. Kediler komik.')),
+      Q(T("What's in your room?", 'Odanda ne var?'), A("I've got a bed, a table and a clock.", 'Bir yatağım, bir masam ve bir saatim var.'), "I've got two years old.", "It's Monday today."),
+      Q(T('Where is your bag?', 'Çantan nerede?'), A("It's under the table. It's lilac.", 'Masanın altında. Lila renkli.'), 'Yes, I can. I can swim.', "I'm seven years old."),
+      Q(T("What's your favourite toy?", 'En sevdiğin oyuncak ne?'), A("My favourite toy is my kite. It's new.", 'En sevdiğim oyuncak uçurtmam. Yeni.'), 'I go to school on Mondays.', 'My mum has got glasses.'),
+      Q(T('Is your bike new or old?', 'Bisikletin yeni mi, eski mi?'), A("It's old, but I like it.", 'Eski ama onu seviyorum.'), "Yes, I am. I'm thirsty.", "It's in the park."),
+      Q(T("What's your favourite animal?", 'En sevdiğin hayvan ne?'), A('My favourite animal is the cat. Cats are funny.', 'En sevdiğim hayvan kedi. Kediler komik.'), 'My favourite day is Sunday.', 'I like my new shoes.'),
     ],
     play: {
       title: "Where's My Cat?",
@@ -450,11 +452,11 @@ export const DAYS: Day[] = [
       model: [A('I can see a lake and trees.', 'Bir göl ve ağaçlar görüyorum.'), A("Mia is sad. She isn't OK.", 'Mia üzgün. İyi değil.'), A('Alya is thirsty.', 'Alya susamış.'), A('Leo is very happy.', 'Leo çok mutlu.'), A('The duck is in the mud.', 'Ördek çamurun içinde.')],
     },
     qa: [
-      Q(T('How do you feel today?', 'Bugün nasıl hissediyorsun?'), A("I'm happy, but I'm hungry.", 'Mutluyum ama açım.')),
-      Q(T("You're lost. What do you say?", 'Kayboldun. Ne dersin?'), A("Excuse me. I'm lost. Can you help me, please?", 'Affedersiniz. Kayboldum. Bana yardım eder misiniz, lütfen?')),
-      Q(T('Your friend falls down. What do you say?', 'Arkadaşın düştü. Ne dersin?'), A('Are you OK? I can help you.', 'İyi misin? Sana yardım edebilirim.')),
-      Q(T("You don't understand me. What do you say?", 'Beni anlamadın. Ne dersin?'), A("Sorry, I don't understand. Can you say it again, please?", 'Üzgünüm, anlamadım. Tekrar söyler misin, lütfen?')),
-      Q(T('Are you scared of spiders?', 'Örümceklerden korkar mısın?'), A("Yes, I am. I don't like spiders.", 'Evet, korkarım. Örümcek sevmem.')),
+      Q(T('How do you feel today?', 'Bugün nasıl hissediyorsun?'), A("I'm happy, but I'm hungry.", 'Mutluyum ama açım.'), "It's Friday today.", "I've got a lilac bag."),
+      Q(T("You're lost. What do you say?", 'Kayboldun. Ne dersin?'), A("Excuse me. I'm lost. Can you help me, please?", 'Affedersiniz. Kayboldum. Bana yardım eder misiniz, lütfen?'), "I'm seven years old. Goodbye!", 'My favourite food is pizza.'),
+      Q(T('Your friend falls down. What do you say?', 'Arkadaşın düştü. Ne dersin?'), A('Are you OK? I can help you.', 'İyi misin? Sana yardım edebilirim.'), 'I like cakes. Yummy!', "It's my new bike."),
+      Q(T("You don't understand me. What do you say?", 'Beni anlamadın. Ne dersin?'), A("Sorry, I don't understand. Can you say it again, please?", 'Üzgünüm, anlamadım. Tekrar söyler misin, lütfen?'), 'Yes, I can. I can ride a bike.', 'My name is Alya.'),
+      Q(T('Are you scared of spiders?', 'Örümceklerden korkar mısın?'), A("Yes, I am. I don't like spiders.", 'Evet, korkarım. Örümcek sevmem.'), "Yes, I have. I've got a book.", "It's on Monday."),
     ],
     play: {
       title: 'Lost in the Forest',
@@ -504,11 +506,11 @@ export const DAYS: Day[] = [
     ],
     scene: PARK,
     qa: [
-      Q(T('Tell me about you!', 'Bana kendini anlat!'), A("My name is Alya. I'm seven. I like tennis and cats.", 'Adım Alya. Yedi yaşındayım. Tenis ve kedi severim.')),
-      Q(T('Tell me about your family!', 'Bana aileni anlat!'), A('I love my family. My dad is funny. I visit my grandma on Sundays.', 'Ailemi seviyorum. Babam komik. Pazarları anneannemi ziyaret ederim.')),
-      Q(T('Tell me about your week!', 'Bana haftanı anlat!'), A('I go to school. I go swimming on Mondays. My favourite day is Saturday.', 'Okula giderim. Pazartesileri yüzmeye giderim. En sevdiğim gün cumartesi.')),
-      Q(T('Tell me about your favourite food!', 'Bana en sevdiğin yemeği anlat!'), A("My favourite food is pizza. It's yummy. I eat pizza with my friends.", 'En sevdiğim yemek pizza. Çok lezzetli. Arkadaşlarımla pizza yerim.')),
-      Q(T('Tell me about your room!', 'Bana odanı anlat!'), A("I've got a bed and a table. My bag is on the table. I like my room.", 'Bir yatağım ve bir masam var. Çantam masanın üstünde. Odamı severim.')),
+      Q(T('Tell me about you!', 'Bana kendini anlat!'), A("My name is Alya. I'm seven. I like tennis and cats.", 'Adım Alya. Yedi yaşındayım. Tenis ve kedi severim.'), "I'm under the bed. It's very old. I can see two boxes.", "It's a red apple. It's on the table. I like it."),
+      Q(T('Tell me about your family!', 'Bana aileni anlat!'), A('I love my family. My dad is funny. I visit my grandma on Sundays.', 'Ailemi seviyorum. Babam komik. Pazarları anneannemi ziyaret ederim.'), "It's a new bike. It's blue. I ride it in the park.", "I like carrots. I don't like onions. Can I have some peas?"),
+      Q(T('Tell me about your week!', 'Bana haftanı anlat!'), A('I go to school. I go swimming on Mondays. My favourite day is Saturday.', 'Okula giderim. Pazartesileri yüzmeye giderim. En sevdiğim gün cumartesi.'), 'My favourite colour is lilac. My bag is lilac. I like it.', "No, it isn't my box. It's his box. It's very old."),
+      Q(T('Tell me about your favourite food!', 'Bana en sevdiğin yemeği anlat!'), A("My favourite food is pizza. It's yummy. I eat pizza with my friends.", 'En sevdiğim yemek pizza. Çok lezzetli. Arkadaşlarımla pizza yerim.'), "My grandpa has got glasses. He's very funny. I love him.", "Yes, I am. I'm very tired. I'm thirsty too."),
+      Q(T('Tell me about your room!', 'Bana odanı anlat!'), A("I've got a bed and a table. My bag is on the table. I like my room.", 'Bir yatağım ve bir masam var. Çantam masanın üstünde. Odamı severim.'), 'I play tennis on Saturdays. I go swimming on Mondays.', "My mum is in the kitchen. She likes pears. She's happy."),
     ],
     play: {
       title: 'Alya and Momo',
@@ -537,7 +539,7 @@ export const STEPS: { title: string; tr: string }[] = [
   { title: 'Kaybolan replikler', tr: reg('tr', 'Cümledeki kelimeler yavaş yavaş kaybolacak. Üçüncü turda sadece resim kalacak. Cümlenin hepsini sen söyle!') },
   { title: 'Benim cümlem', tr: reg('tr', 'Bu cümleler seni anlatıyor. Cümleyi kendi bilgilerinle tamamla. İki farklı cümle kur!') },
   { title: 'Resmi anlat', tr: reg('tr', 'Resme bak ve soruları dinle. Sorulara İngilizce cevap ver. Cevaplarını annenin telefonundan öğretmenine WhatsApp’ta sesli mesaj olarak gönder!') },
-  { title: 'Sahnede sorular', tr: reg('tr', 'Soruyu sadece duyacaksın. Beş saniye düşün, sonra konuş. Bir cümle söyleyince durma, bir cümle daha ekle!') },
+  { title: 'Sahnede sorular', tr: reg('tr', 'Soruyu sadece dinle. Sonra üç cevaptan doğru olanı seç ve o cümleyi yüksek sesle söyle!') },
   { title: 'Tiyatro oyunu', tr: reg('tr', 'Oyun zamanı! Önce metne bakarak prova yap. Sonra metin olmadan oyna. En sonunda perde açılacak!') },
 ]
 /** what to say instead of "em, um" */
