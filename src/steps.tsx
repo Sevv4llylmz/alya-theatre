@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Eye, Mic, Play as PlayIcon, RotateCcw, Star, Volume2 } from 'lucide-react'
 import { play, sfx, stop } from './audio'
 import { UI, plain, type Day, type Line, type Turn } from './content'
-import { After, Karaoke, Rec, Rescue, Stage } from './parts'
+import { After, Checked, Karaoke, Rec, Rescue, Stage } from './parts'
 import { kept, playKey, playRec, qaKey, sceneKey } from './rec'
 import { img } from './ui'
 
@@ -87,7 +87,9 @@ export function Shadow({ day, at, go, done }: StepProps) {
       <div className="mid">
         <img className="big" src={img(ph === 'listen' ? 'alya/listen' : ph === 'after' ? 'alya/happy' : 'alya/talk')} alt="" />
         <div className="midtext">
-          <Karaoke line={line} run={ph === 'alone' || ph === 'after' ? 0 : run} />
+          <Checked text={text} mine={ph === 'after' ? mine : null}>
+            <Karaoke line={line} run={ph === 'alone' || ph === 'after' ? 0 : run} />
+          </Checked>
           <Tr>{line.tr}</Tr>
           {count > 0 && <div className="count" key={count}>{count}</div>}
           {ph === 'together' && !count && <div className="nowsay">Şimdi benimle aynı anda söyle!</div>}
@@ -169,7 +171,9 @@ export function Vanish({ day, at, go, done }: StepProps) {
       <div className="mid">
         <img className="big" src={img(v.pic)} alt="" key={v.pic} />
         <div className="midtext">
-          <p className="script" key={round}>{show(round)}</p>
+          <Checked text={text} mine={said ? mine : null}>
+            <p className="script" key={round}>{show(round)}</p>
+          </Checked>
           <Tr>{v.tr}</Tr>
         </div>
       </div>
@@ -488,7 +492,9 @@ export function PlayStep({ day, at, go, done }: StepProps) {
           <small>{NAME[t.who]}</small>
           {!me || pass === 0 || help || said ? (
             <>
-              <b>{t.en}</b>
+              <Checked text={t.en} mine={me && said ? mine : null}>
+                <b>{t.en}</b>
+              </Checked>
               {(pass === 0 || said) && <i>{t.tr}</i>}
             </>
           ) : (

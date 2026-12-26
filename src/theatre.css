@@ -198,3 +198,13 @@ button:focus-visible { outline: 4px solid #4a3a7a; outline-offset: 2px; }
 /* Fredoka has no ş, ğ, ı: everything Turkish is in Nunito */
 .btn, .phases span, .intro h1, .hints h3, .ask, .stepno, .nowsay, .rlist > b, .pill.go, .pday, .startcard .title.trt { font-family: var(--font-body); font-weight: 900; }
 @media (orientation: portrait) { .hints { gap: 4px; } .idea { padding: 2px 12px; } }
+/* the coloured words after speaking */
+.chk { display: flex; flex-wrap: wrap; gap: .12em .18em; justify-content: inherit; font: 600 clamp(28px, 3.8vw, 50px)/1.35 var(--font-display); }
+.chk-w { border-radius: .3em; padding: 0 .18em; }
+.chk-w.good { background: #cdeccb; color: #1d6b2a; }
+.chk-w.mid { background: #fff0b8; color: #7a5a00; }
+.chk-w.bad { background: #ffd2a8; color: #9c3d00; }
+.chk-note { display: block; font: 800 17px var(--font-body); color: #5c4c8c; }
+.speech .chk { font-size: 2.15em; line-height: 1.3; }
+.speech .chk-note { font-size: 1.2em; }
+@media (orientation: portrait) { .midtext .chk { justify-content: center; } }

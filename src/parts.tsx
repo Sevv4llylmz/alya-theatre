@@ -3,6 +3,9 @@ import { ArrowRight, Ear, Lightbulb, Mic, MicOff, RotateCcw, Square, Volume2 } f
 import { clipDur, play, sfx, stop } from './audio'
 import { RESCUE, UI, plain, type Item, type Line, type Voice } from './content'
 import { hasVoice, keep, micState, playRec, startRec, type Recording } from './rec'
+import { checkRecording, useCheckState } from './check/checker'
+import type { WordScore } from './check/score'
+import { wordsOf } from './check/words'
 import { img, read } from './ui'
 
 /** how often and how long she has spoken today (for the end card) */
@@ -16,6 +19,53 @@ export const tally = {
     }
   },
   get: (day: number) => read(`tally:${day}`, { n: 0, sec: 0 }),
+}
+
+/**
+ * After she has spoken a fixed sentence: the same sentence, each word coloured by how it sounded.
+ * Until the result is there (or when there is none) the plain sentence stays.
+ */
+export function Checked({ text, mine, children }: { text: string; mine: Blob | null; children: ReactNode }) {
+  const state = useCheckState()
+  const [res, setRes] = useState<WordScore[] | 'busy' | null>(null)
+  useEffect(() => {
+    let on = true
+    const words = wordsOf(text)
+    setRes(null)
+    if (!mine || !words || state !== 'ready') return
+    setRes('busy')
+    void checkRecording(mine, words).then((r) => on && setRes(r))
+    return () => void (on = false)
+  }, [mine, text, state])
+  if (!mine) return <>{children}</>
+  if (!Array.isArray(res))
+    return (
+      <>
+        {children}
+        {res === 'busy' && <span className="chk-note">Dinliyorum…</span>}
+        {state === 'loading' && <span className="chk-note">Ses kontrolü henüz hazırlanıyor.</span>}
+      </>
+    )
+  // mostly "wrong" is nearly always noise or a far microphone: no colours, no discouragement
+  if (res.filter((w) => w.mark === 'bad').length > res.length / 2)
+    return (
+      <>
+        {children}
+        <span className="chk-note">Seni net duyamadım. Mikrofona yaklaş ve bir daha dene.</span>
+      </>
+    )
+  return (
+    <>
+      <span className="chk">
+        {res.map((w, i) => (
+          <span key={i} className={'chk-w ' + (/^(alya|mia|leo|momo)\b/i.test(w.text) ? '' : w.mark)}>
+            {w.text}
+          </span>
+        ))}
+      </span>
+      <span className="chk-note">{res.every((w) => w.mark === 'good' || /^(alya|mia|leo|momo)\b/i.test(w.text)) ? 'Harika, hepsi yeşil!' : 'Turuncu kelimeyi bir daha dene.'}</span>
+    </>
+  )
 }
 
 /** the words light up while the voice says them */

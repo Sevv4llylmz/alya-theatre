@@ -4,6 +4,7 @@ import { ArrowRight, Check, Home, Library, Mic, Play as PlayIcon, Share2, Star }
 import './base.css'
 import './theatre.css'
 import { loadAll, play, sfx, stop } from './audio'
+import { startCheck, useCheckProgress } from './check/checker'
 import { DAYS, STEPS, UI, type Day } from './content'
 import { Rec, tally } from './parts'
 import { dayFile, kept, playKey, playRec, sceneKey, send } from './rec'
@@ -64,6 +65,8 @@ function Start({ ready }: { ready: () => void }) {
       /* no sound: the page still works */
     }
     setTest(true)
+    // the listening model comes in the background; the game never waits for it
+    startCheck()
     void play('tr', UI.hello)
   }
   return (
@@ -98,13 +101,14 @@ function Start({ ready }: { ready: () => void }) {
 }
 
 function HomeScreen({ all, go }: { all: All; go: (s: Screen) => void }) {
+  const progress = useCheckProgress()
   const full = (n: number) => (all[n]?.done.length ?? 0) >= STEPS.length
   const next = DAYS.find((d) => !full(d.n))?.n
   return (
     <div className="screen">
       <header className="top panel">
         <h2>Alya’s Theatre</h2>
-        <span className="tr topnote">Her gün bir prova, yaklaşık 20 dakika</span>
+        <span className="tr topnote">{progress === null ? 'Her gün bir prova, yaklaşık 20 dakika' : `Ses kontrolü hazırlanıyor… %${progress}`}</span>
         <button className="btn btn-lav" onClick={() => go({ k: 'records' })}>
           <Library size={24} /> Kayıtlarım
         </button>
