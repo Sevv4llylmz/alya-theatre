@@ -196,7 +196,7 @@ export const DAYS: Day[] = [
     qa: [
       Q(T("Who's your best friend?", 'En iyi arkadaşın kim?'), A("My best friend is Mia. She's seven.", 'En iyi arkadaşım Mia. Yedi yaşında.'), 'I like pizza and cakes.', "It's on the table."),
       Q(T('Have you got a brother or a sister?', 'Erkek ya da kız kardeşin var mı?'), A("No, I haven't. I've got a cat!", 'Hayır, yok. Bir kedim var!'), "Yes, I am. I'm hungry.", 'My bag is lilac.'),
-      Q(T("What's your mum's name?", 'Annenin adı ne?'), A('Her name is Ayşe. I love my mum.', 'Adı Ayşe. Annemi seviyorum.'), "I'm seven years old.", 'She likes swimming on Mondays.'),
+      Q(T("What's your mum's name?", 'Annenin adı ne?'), A('Her name is Neşe. I love my mum.', 'Adı Neşe. Annemi seviyorum.'), "I'm seven years old.", 'She likes swimming on Mondays.'),
       Q(T('When do you visit your grandma?', 'Anneanneni ne zaman ziyaret edersin?'), A('I visit my grandma on Sundays. We eat cake.', 'Pazar günleri ziyaret ederim. Pasta yeriz.'), 'I visit my school.', "Yes, it is. It's a kite."),
       Q(T('Is your dad funny?', 'Baban komik mi?'), A("Yes, he is. He's very funny.", 'Evet, öyle. Çok komik.'), "No, I haven't got a pen.", "He's under the bed."),
     ],

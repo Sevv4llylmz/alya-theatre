@@ -291,10 +291,21 @@ export function Questions({ day, at, go, done }: StepProps) {
   opts.splice((day.n + at * 2) % 3, 0, answer)
   const [ph, setPh] = useState<'ask' | 'pick' | 'say' | 'after'>('ask')
   const [tried, setTried] = useState<string[]>([])
+  const [won, setWon] = useState(false)
+  // the right answer stays green for a moment before she is asked to say it
+  useEffect(() => {
+    if (!won) return
+    const id = setTimeout(() => {
+      setWon(false)
+      setPh('say')
+    }, 1300)
+    return () => clearTimeout(id)
+  }, [won])
   const [mine, setMine] = useState<Blob | null>(null)
   const [turn, setTurn] = useState(0)
   useEffect(() => {
     setTried([])
+    setWon(false)
     setMine(null)
   }, [at])
   useRun(
@@ -310,7 +321,7 @@ export function Questions({ day, at, go, done }: StepProps) {
   const choose = (o: string) => {
     if (o === answer) {
       sfx('good')
-      setPh('say')
+      setWon(true)
     } else {
       sfx('pop')
       setTried([...tried, o])
@@ -335,11 +346,9 @@ export function Questions({ day, at, go, done }: StepProps) {
           {solved && (
             <span className="qashow">
               <b>{q.en}</b>
-              <i>{q.tr}</i>
               <Checked text={answer} mine={ph === 'after' ? mine : null}>
                 <em>{model.en}</em>
               </Checked>
-              <i>{model.tr}</i>
             </span>
           )}
         </div>
@@ -348,7 +357,7 @@ export function Questions({ day, at, go, done }: StepProps) {
         {ph === 'pick' && (
           <div className="opts">
             {opts.map((o) => (
-              <button key={o} className={'opt' + (tried.includes(o) ? ' no' : '')} disabled={tried.includes(o)} onClick={() => choose(o)}>
+              <button key={o} className={'opt' + (tried.includes(o) ? ' no' : won && o === answer ? ' yes' : '')} disabled={tried.includes(o) || won} onClick={() => choose(o)}>
                 {o}
               </button>
             ))}
@@ -358,10 +367,10 @@ export function Questions({ day, at, go, done }: StepProps) {
           <After mine={mine} model={model} again={() => setPh('say')} next={next} />
         ) : (
           <>
-            <button className="btn btn-cream" onClick={() => (ph === 'say' ? void play('en', q.en) : setTurn(turn + 1))} disabled={ph === 'ask'}>
+            <button className="btn btn-cream" onClick={() => (ph === 'say' ? void play('en', q.en) : setTurn(turn + 1))} disabled={ph === 'ask' || won}>
               <Volume2 size={22} /> Can you say it again, please?
             </button>
-            {ph === 'pick' && tried.length > 0 && <span className="note">Bir daha düşün, soruyu tekrar dinleyebilirsin.</span>}
+            {ph === 'pick' && !won && tried.length > 0 && <span className="note">Bir daha düşün, soruyu tekrar dinleyebilirsin.</span>}
             {ph === 'say' && (
               <>
                 <span className="note">Doğru! Şimdi cümleyi sesli söyle.</span>

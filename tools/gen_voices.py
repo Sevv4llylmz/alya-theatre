@@ -42,6 +42,9 @@ async def gen(sem, voice, text, path):
             try:
                 # after two short tries, end the sentence with a full stop: the service cuts "!" lines more often
                 say = text if attempt < 2 else text.rstrip("!") + "."
+                # Turkish names, spelled the way an English voice says them right
+                if not voice.startswith("tr"):
+                    say = say.replace("Neşe", "Neh-sheh")
                 await edge_tts.Communicate(say, name, rate=rate, pitch=pitch[0] if pitch else "+0Hz").save(str(path))
                 if too_short(voice, text, path) and attempt < 5:
                     await asyncio.sleep(1)

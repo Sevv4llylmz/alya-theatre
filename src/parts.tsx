@@ -58,12 +58,12 @@ export function Checked({ text, mine, children }: { text: string; mine: Blob | n
     <>
       <span className="chk">
         {res.map((w, i) => (
-          <span key={i} className={'chk-w ' + (/^(alya|mia|leo|momo|ayşe)\b/i.test(w.text) ? '' : w.mark)}>
+          <span key={i} className={'chk-w ' + (/^(alya|mia|leo|momo|neşe)\b/i.test(w.text) ? '' : w.mark)}>
             {w.text}
           </span>
         ))}
       </span>
-      <span className="chk-note">{res.every((w) => w.mark === 'good' || /^(alya|mia|leo|momo|ayşe)\b/i.test(w.text)) ? 'Harika, hepsi yeşil!' : 'Turuncu kelimeyi bir daha dene.'}</span>
+      <span className="chk-note">{res.every((w) => w.mark === 'good' || /^(alya|mia|leo|momo|neşe)\b/i.test(w.text)) ? 'Harika, hepsi yeşil!' : 'Turuncu kelimeyi bir daha dene.'}</span>
     </>
   )
 }
