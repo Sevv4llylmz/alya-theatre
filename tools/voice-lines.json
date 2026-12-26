@@ -80,12 +80,20 @@
   "text": "I like football, but my favourite sport is tennis."
  },
  {
+  "voice": "alya",
+  "text": "My favourite colour is purple."
+ },
+ {
   "voice": "tr",
   "text": "En sevdiğin renk ne?"
  },
  {
   "voice": "alya",
   "text": "I like swimming and cakes."
+ },
+ {
+  "voice": "alya",
+  "text": "I like cats and my bike."
  },
  {
   "voice": "tr",
@@ -96,12 +104,20 @@
   "text": "I don't like onions."
  },
  {
+  "voice": "alya",
+  "text": "I don't like spiders."
+ },
+ {
   "voice": "tr",
   "text": "Neleri sevmezsin?"
  },
  {
   "voice": "alya",
   "text": "I've got a bike and a kite."
+ },
+ {
+  "voice": "alya",
+  "text": "I've got a new book."
  },
  {
   "voice": "tr",
@@ -248,12 +264,20 @@
   "text": "This is my mum. She's happy."
  },
  {
+  "voice": "alya",
+  "text": "This is my dad. He's very tall."
+ },
+ {
   "voice": "tr",
   "text": "Ailenden birini tanıt."
  },
  {
   "voice": "alya",
   "text": "My best friend is Mia. She's funny."
+ },
+ {
+  "voice": "alya",
+  "text": "My best friend is Leo. He likes football."
  },
  {
   "voice": "tr",
@@ -264,12 +288,20 @@
   "text": "My mum likes pears."
  },
  {
+  "voice": "alya",
+  "text": "My mum likes cakes."
+ },
+ {
   "voice": "tr",
   "text": "Annen neyi sever?"
  },
  {
   "voice": "alya",
   "text": "I love my grandma because she's funny."
+ },
+ {
+  "voice": "alya",
+  "text": "I love my grandpa because he's kind."
  },
  {
   "voice": "tr",
@@ -436,12 +468,20 @@
   "text": "My favourite food is chicken."
  },
  {
+  "voice": "alya",
+  "text": "My favourite food is cake."
+ },
+ {
   "voice": "tr",
   "text": "En sevdiğin yemek ne?"
  },
  {
   "voice": "alya",
   "text": "Can I have some milk, please?"
+ },
+ {
+  "voice": "alya",
+  "text": "Can I have a cheese sandwich, please?"
  },
  {
   "voice": "tr",
@@ -452,12 +492,20 @@
   "text": "I like bananas, but I don’t like peas."
  },
  {
+  "voice": "alya",
+  "text": "I like apples, but I don't like mushrooms."
+ },
+ {
   "voice": "tr",
   "text": "Neyi sever, neyi sevmezsin?"
  },
  {
   "voice": "alya",
   "text": "In my lunchbox, I've got a sandwich and an apple."
+ },
+ {
+  "voice": "alya",
+  "text": "In my lunchbox, I've got a banana and some juice."
  },
  {
   "voice": "tr",
@@ -636,12 +684,20 @@
   "text": "On Mondays I go swimming."
  },
  {
+  "voice": "alya",
+  "text": "On Mondays I play with my toys."
+ },
+ {
   "voice": "tr",
   "text": "Pazartesileri ne yaparsın?"
  },
  {
   "voice": "alya",
   "text": "On Saturdays I play with my friends."
+ },
+ {
+  "voice": "alya",
+  "text": "On Saturdays I ride my bike."
  },
  {
   "voice": "tr",
@@ -658,6 +714,10 @@
  {
   "voice": "alya",
   "text": "My favourite day is Sunday because I visit my grandma."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite day is Saturday because I play football."
  },
  {
   "voice": "tr",
@@ -828,12 +888,20 @@
   "text": "In my room, I've got a clock and two books."
  },
  {
+  "voice": "alya",
+  "text": "In my room, I've got a teddy bear and a kite."
+ },
+ {
   "voice": "tr",
   "text": "Odanda neler var?"
  },
  {
   "voice": "alya",
   "text": "My bag is lilac. It's on the table."
+ },
+ {
+  "voice": "alya",
+  "text": "My bag is new. It's under the table."
  },
  {
   "voice": "tr",
@@ -844,12 +912,20 @@
   "text": "My bike is new, but my ball is old."
  },
  {
+  "voice": "alya",
+  "text": "My box is new, but my bike is old."
+ },
+ {
   "voice": "tr",
   "text": "Neyin yeni, neyin eski?"
  },
  {
   "voice": "alya",
   "text": "My favourite toy is my teddy bear. It's brown."
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite toy is my robot. It's blue."
  },
  {
   "voice": "tr",
@@ -1036,6 +1112,10 @@
   "text": "Today I'm happy, but I'm tired."
  },
  {
+  "voice": "alya",
+  "text": "Today I'm hungry, but I'm happy."
+ },
+ {
   "voice": "tr",
   "text": "Bugün nasıl hissediyorsun?"
  },
@@ -1044,12 +1124,20 @@
   "text": "I'm happy when I play with my friends."
  },
  {
+  "voice": "alya",
+  "text": "I'm happy when I visit my grandma."
+ },
+ {
   "voice": "tr",
   "text": "Ne zaman mutlu olursun?"
  },
  {
   "voice": "alya",
   "text": "I'm scared of spiders."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm scared of rats."
  },
  {
   "voice": "tr",
@@ -1240,12 +1328,20 @@
   "text": "Hello! My name is Alya and I like tennis."
  },
  {
+  "voice": "alya",
+  "text": "Hello! My name is Alya and I've got pink glasses."
+ },
+ {
   "voice": "tr",
   "text": "Kendini tanıt."
  },
  {
   "voice": "alya",
   "text": "I like pizza and swimming, but I don’t like onions."
+ },
+ {
+  "voice": "alya",
+  "text": "I like cats and cakes, but I don't like spiders."
  },
  {
   "voice": "tr",
@@ -1256,12 +1352,20 @@
   "text": "On Sundays I eat cake with my grandma."
  },
  {
+  "voice": "alya",
+  "text": "On Sundays I ride my bike with my dad."
+ },
+ {
   "voice": "tr",
   "text": "Pazar günleri kiminle ne yaparsın?"
  },
  {
   "voice": "alya",
   "text": "I can swim and I can ride a bike."
+ },
+ {
+  "voice": "alya",
+  "text": "I can play football and I can speak English."
  },
  {
   "voice": "tr",
@@ -1393,7 +1497,7 @@
  },
  {
   "voice": "tr",
-  "text": "Resme bak ve gördüklerini anlat. Üç kez anlatacaksın. Her seferinde daha kolay olacak!"
+  "text": "Resme bak ve soruları dinle. Sorulara İngilizce cevap ver ve konuşmanı kaydet. Sonra kaydını öğretmenine WhatsApp’tan gönder!"
  },
  {
   "voice": "tr",

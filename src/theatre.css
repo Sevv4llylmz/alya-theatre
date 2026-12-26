@@ -208,3 +208,9 @@ button:focus-visible { outline: 4px solid #4a3a7a; outline-offset: 2px; }
 .speech .chk { font-size: 2.15em; line-height: 1.3; }
 .speech .chk-note { font-size: 1.2em; }
 @media (orientation: portrait) { .midtext .chk { justify-content: center; } }
+.scenecard .hints .idea b { font-size: 18px; }
+@media (orientation: portrait) {
+  .scenecard .hints { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
+  .scenecard .hints .note { grid-column: 1 / -1; text-align: center; }
+  .scenecard .hints .idea { width: 100%; }
+}

@@ -196,6 +196,14 @@ export async function dayFile(day: number): Promise<File | null> {
       else clip(t.who, t.en)
     }
   if (!hers) return null
+  return toWav(parts, `Alya-${day}-gun.wav`)
+}
+/** only what she said about the picture, as a file WhatsApp can play */
+export async function sceneFile(day: number, rec: Blob): Promise<File | null> {
+  const b = await decode(rec)
+  return b && toWav([{ b, gain: Math.min(8, 0.75 / (peakOf(b) || 1)) }], `Alya-${day}-gun-resim.wav`)
+}
+async function toWav(parts: { b: AudioBuffer; gain: number }[], name: string) {
   const RATE = 16000
   const gap = 0.45
   const total = parts.reduce((a, p) => a + p.b.duration + gap, 0)
@@ -226,7 +234,7 @@ export async function dayFile(day: number): Promise<File | null> {
   str(36, 'data')
   out.setUint32(40, x.length * 2, true)
   for (let i = 0; i < x.length; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true)
-  return new File([out.buffer as ArrayBuffer], `Alya-${day}-gun.wav`, { type: 'audio/wav' })
+  return new File([out.buffer as ArrayBuffer], name, { type: 'audio/wav' })
 }
 /** the share window of the tablet (WhatsApp …), or a download on a computer */
 export async function send(f: File) {

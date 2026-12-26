@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Eye, Mic, Play as PlayIcon, RotateCcw, Star, Volume2 } from 'lucide-react'
+import { ArrowRight, Eye, Mic, Play as PlayIcon, RotateCcw, Share2, Volume2 } from 'lucide-react'
 import { play, sfx, stop } from './audio'
-import { UI, plain, type Day, type Line, type Turn } from './content'
+import { UI, plain, type Day, type Turn } from './content'
 import { After, Checked, Karaoke, Rec, Rescue, Stage } from './parts'
-import { kept, playKey, playRec, qaKey, sceneKey } from './rec'
+import { kept, playKey, playRec, qaKey, sceneFile, sceneKey, send } from './rec'
 import { img } from './ui'
 
 export interface StepProps {
@@ -209,6 +209,7 @@ export function MineStep({ day, at, go, done }: StepProps) {
   const i = Math.floor(at / 2)
   const second = at % 2 === 1
   const m = day.mine[i]
+  const ex = second ? m.ex2 : m.ex
   const [mine, setMine] = useState<Blob | null>(null)
   const [said, setSaid] = useState(false)
   useRun(
@@ -235,13 +236,13 @@ export function MineStep({ day, at, go, done }: StepProps) {
         <p className="note">Resimler sadece fikir. Sen kendi hayatını anlat!</p>
         {said && (
           <div className="example">
-            <b>{m.ex.en}</b>
-            <i>{m.ex.tr}</i>
+            <b>{ex.en}</b>
+            <i>{ex.tr}</i>
           </div>
         )}
       </div>
       <div className="foot">
-        {said ? <After mine={mine} model={m.ex} again={() => setSaid(false)} next={next} /> : (
+        {said ? <After mine={mine} model={ex} again={() => setSaid(false)} next={next} /> : (
           <>
             <Rescue />
             <Rec key={at} day={day.n} onDone={(b) => { setMine(b); setSaid(true); sfx('good') }} />
@@ -252,98 +253,65 @@ export function MineStep({ day, at, go, done }: StepProps) {
   )
 }
 
-// ------------------------------------------------------------------ 4 tell the picture, three times
-export function SceneStep({ day, at, go, done }: StepProps) {
+// ------------------------------------------------------------------ 4 the picture: her answers go to the teacher
+export function SceneStep({ day, done }: StepProps) {
   const s = day.scene
-  const goal = [3, 4, 5][at]
-  const [ph, setPh] = useState<'talk' | 'count' | 'after'>('talk')
   const [mine, setMine] = useState<Blob | null>(null)
-  const [n, setN] = useState(0)
+  const [said, setSaid] = useState(false)
+  const [file, setFile] = useState<File | null>(null)
+  const [sent, setSent] = useState(false)
   const [first, setFirst] = useState<Blob | null>(null)
   useEffect(() => {
-    setPh('talk')
-    setN(0)
     if (day.n === 7) void kept(sceneKey(1)).then(setFirst)
     return stop
-  }, [at, day.n])
-  const all = async (list: Line[]) => {
-    for (const l of list) if (!(await play('alya', l.en))) return
-  }
-  const next = () => (at < 2 ? go(at + 1) : done())
+  }, [day.n])
+  // the file is made ahead: the tablet only opens its share window straight from a touch
+  useEffect(() => {
+    let on = true
+    setFile(null)
+    if (mine) void sceneFile(day.n, mine).then((f) => on && setFile(f))
+    return () => void (on = false)
+  }, [mine, day.n])
   return (
     <div className="card3 scenecard">
-      <div className="phases">
-        {['1. anlatım: ipuçlarıyla', '2. anlatım: ipucu yok', '3. anlatım: en iyisi!'].map((t, i) => (
-          <span key={t} className={at === i ? 'on' : ''}>{t}</span>
-        ))}
-      </div>
+      <h3 className="ask">Sorulara İngilizce cevap ver ve kaydını öğretmenine WhatsApp’tan gönder.</h3>
       <div className="sceneside">
         <Stage bg={s.bg} items={s.items} />
         <div className="hints">
-          {ph === 'talk' && (
-            <>
-              <h3>Hedef: {goal} cümle</h3>
-              {at === 0 ? (
-                <>
-                  <p className="note">Fikir için bir soruya dokun ve dinle:</p>
-                  {s.ideas.map((q) => (
-                    <button key={q.en} className="idea" onClick={() => void play('en', q.en)}>
-                      <Volume2 size={20} /> <span>{q.tr}</span>
-                    </button>
-                  ))}
-                </>
-              ) : (
-                <p className="note bigger">{at === 1 ? 'Şimdi ipucu yok. Gördüklerini aklından anlat. Takılırsan düğmeye dokun.' : 'Son anlatım kaydediliyor ve öğretmenine gidecek. Acele etme, güzel güzel anlat!'}</p>
-              )}
-            </>
-          )}
-          {ph === 'count' && (
-            <>
-              <h3>Kaç cümle kurdun?</h3>
-              <div className="stars">
-                {[1, 2, 3, 4, 5, 6].map((k) => (
-                  <button key={k} aria-label={k + ' cümle'} className={k <= n ? 'on' : ''} onClick={() => { setN(k); sfx('pop') }}>
-                    <Star size={38} fill="currentColor" />
-                  </button>
-                ))}
-              </div>
-              <p className="note bigger">{n === 0 ? 'Kendini dinle ve yıldızları doldur.' : n >= goal ? 'Hedefe ulaştın! Harika!' : `Güzel! Bir dahaki sefere ${goal} cümle dene.`}</p>
-              <button className="btn btn-lav" onClick={() => void playRec(mine)} disabled={!mine}>Kendimi dinle</button>
-            </>
-          )}
-          {ph === 'after' && (
-            <>
-              <h3>Örnek anlatım</h3>
-              {s.model.map((l) => (
-                <button key={l.en} className="idea" onClick={() => void play('alya', l.en)}>
-                  <Volume2 size={20} /> <span><b>{l.en}</b><i>{l.tr}</i></span>
-                </button>
-              ))}
-            </>
-          )}
+          <p className="note">Soruyu duymak için dokun:</p>
+          {s.ideas.map((q) => (
+            <button key={q.en} className="idea" onClick={() => void play('en', q.en)}>
+              <Volume2 size={20} /> <span><b>{q.en}</b><i>{q.tr}</i></span>
+            </button>
+          ))}
         </div>
       </div>
       <div className="foot">
-        {ph === 'talk' && (
+        {!said ? (
           <>
-            {at > 0 && <Rescue />}
-            <Rec key={at} day={day.n} label="Resmi anlatıyorum" keepAs={at === 2 ? sceneKey(day.n) : undefined} onDone={(b) => { setMine(b); setPh('count'); sfx('good') }} />
+            <Rescue />
+            <Rec day={day.n} label="Cevaplarımı kaydet" keepAs={sceneKey(day.n)} onDone={(b) => { setMine(b); setSaid(true); setSent(false); sfx('good') }} />
           </>
-        )}
-        {ph === 'count' && (
+        ) : (
           <>
-            <button className="btn btn-cream" onClick={() => { stop(); setPh('talk') }}><RotateCcw size={22} /> Tekrar anlat</button>
-            <button className="btn btn-teal" disabled={!n} onClick={() => { setPh('after'); void all(s.model) }}>Örneği dinle <ArrowRight size={24} /></button>
-          </>
-        )}
-        {ph === 'after' && (
-          <>
-            {day.n === 7 && at === 2 && first && (
+            {mine ? (
+              <>
+                <button className="btn btn-lav" onClick={() => void playRec(mine)}>Kendimi dinle</button>
+                <button className={'btn btn-orange' + (sent ? '' : ' glow')} disabled={!file} onClick={() => { if (file) { void send(file); setSent(true) } }}>
+                  <Share2 size={22} /> {file ? 'WhatsApp’tan öğretmenime gönder' : 'Kayıt hazırlanıyor…'}
+                </button>
+              </>
+            ) : (
+              <span className="note">Mikrofon kapalı: WhatsApp’tan öğretmenine sesli mesajla cevap ver.</span>
+            )}
+            {day.n === 7 && first && mine && (
               <button className="btn btn-sun" onClick={async () => { if (await playRec(first)) await playRec(mine) }}>
                 <PlayIcon size={22} /> 1. gün ve bugün
               </button>
             )}
-            <button className="btn btn-teal" onClick={() => { stop(); next() }}>{at < 2 ? 'Bir daha anlat' : 'Devam'} <ArrowRight size={24} /></button>
+            <button className="btn btn-cream" onClick={() => { stop(); setMine(null); setSaid(false) }}><RotateCcw size={22} /> Tekrar anlat</button>
+            <button className="btn btn-teal" onClick={() => { stop(); done() }}>Devam <ArrowRight size={24} /></button>
+            {sent && !matchMedia('(pointer: coarse)').matches && <span className="note">Kayıt indirildi. WhatsApp’ta dosyayı öğretmenine gönder.</span>}
           </>
         )}
       </div>

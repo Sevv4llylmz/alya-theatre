@@ -37,8 +37,10 @@ export interface Mine {
   ask: string
   pics: string[]
   ex: Line
+  /** shown for the second sentence, so the example is a different one */
+  ex2: Line
 }
-const M = (frame: string, ask: string, pics: string[], ex: Line): Mine => ({ frame, ask: reg('tr', ask), pics, ex })
+const M = (frame: string, ask: string, pics: string[], ex: Line, ex2: Line): Mine => ({ frame, ask: reg('tr', ask), pics, ex, ex2 })
 export interface Item {
   k: string
   /** middle, in % of the width; b = distance from the floor, h = height, both in % of the height */
@@ -118,10 +120,10 @@ export const DAYS: Day[] = [
       V('act/football', 'I [like] football, but my favourite [sport] is tennis.', 'Futbol severim ama en sevdiğim spor tenis.'),
     ],
     mine: [
-      M('My favourite colour is …', 'En sevdiğin renk ne?', ['obj/bag', 'obj/backpack', 'obj/orange-ball'], A('My favourite colour is lilac.', 'En sevdiğim renk lila.')),
-      M('I like …', 'Neleri seversin?', ['act/swim', 'food/cake', 'cat/sit'], A('I like swimming and cakes.', 'Yüzmeyi ve pastayı severim.')),
-      M("I don't like …", 'Neleri sevmezsin?', ['fv/onions', 'animal/spider', 'fv/mushrooms'], A("I don't like onions.", 'Soğan sevmem.')),
-      M("I've got …", 'Neyin var?', ['obj/kite', 'act/bike', 'obj/book'], A("I've got a bike and a kite.", 'Bir bisikletim ve bir uçurtmam var.')),
+      M('My favourite colour is …', 'En sevdiğin renk ne?', ['obj/bag', 'obj/backpack', 'obj/orange-ball'], A('My favourite colour is lilac.', 'En sevdiğim renk lila.'), A('My favourite colour is purple.', 'En sevdiğim renk mor.')),
+      M('I like …', 'Neleri seversin?', ['act/swim', 'food/cake', 'cat/sit'], A('I like swimming and cakes.', 'Yüzmeyi ve pastayı severim.'), A('I like cats and my bike.', 'Kedileri ve bisikletimi severim.')),
+      M("I don't like …", 'Neleri sevmezsin?', ['fv/onions', 'animal/spider', 'fv/mushrooms'], A("I don't like onions.", 'Soğan sevmem.'), A("I don't like spiders.", 'Örümcek sevmem.')),
+      M("I've got …", 'Neyin var?', ['obj/kite', 'act/bike', 'obj/book'], A("I've got a bike and a kite.", 'Bir bisikletim ve bir uçurtmam var.'), A("I've got a new book.", 'Yeni bir kitabım var.')),
     ],
     scene: PARK,
     qa: [
@@ -172,10 +174,10 @@ export const DAYS: Day[] = [
       V('leo/idle', "[He's] my friend. [His] name is Leo.", 'O benim arkadaşım. Adı Leo.'),
     ],
     mine: [
-      M('This is my …', 'Ailenden birini tanıt.', ['family/mum', 'family/dad', 'family/grandma'], A("This is my mum. She's happy.", 'Bu benim annem. O mutlu.')),
-      M('My best friend is …', 'En iyi arkadaşın kim?', ['mia/idle', 'leo/idle', 'scene/we'], A("My best friend is Mia. She's funny.", 'En iyi arkadaşım Mia. O komik.')),
-      M('My mum likes …', 'Annen neyi sever?', ['fv/pears', 'food/cake', 'cat/sit'], A('My mum likes pears.', 'Annem armut sever.')),
-      M('I love my … because …', 'Kimi seviyorsun? Neden?', ['family/grandpa', 'fam/grandma', 'family/dad'], A("I love my grandma because she's funny.", 'Anneannemi seviyorum çünkü o komik.')),
+      M('This is my …', 'Ailenden birini tanıt.', ['family/mum', 'family/dad', 'family/grandma'], A("This is my mum. She's happy.", 'Bu benim annem. O mutlu.'), A("This is my dad. He's very tall.", 'Bu benim babam. Çok uzun boylu.')),
+      M('My best friend is …', 'En iyi arkadaşın kim?', ['mia/idle', 'leo/idle', 'scene/we'], A("My best friend is Mia. She's funny.", 'En iyi arkadaşım Mia. O komik.'), A('My best friend is Leo. He likes football.', 'En iyi arkadaşım Leo. Futbol sever.')),
+      M('My mum likes …', 'Annen neyi sever?', ['fv/pears', 'food/cake', 'cat/sit'], A('My mum likes pears.', 'Annem armut sever.'), A('My mum likes cakes.', 'Annem pasta sever.')),
+      M('I love my … because …', 'Kimi seviyorsun? Neden?', ['family/grandpa', 'fam/grandma', 'family/dad'], A("I love my grandma because she's funny.", 'Anneannemi seviyorum çünkü o komik.'), A("I love my grandpa because he's kind.", 'Dedemi seviyorum çünkü o nazik.')),
     ],
     scene: {
       bg: 'bg/mutfak-yatay',
@@ -237,10 +239,10 @@ export const DAYS: Day[] = [
       V('alya/thirsty', "I'm [thirsty]. Can I have some [water]?", 'Susadım. Biraz su alabilir miyim?'),
     ],
     mine: [
-      M('My favourite food is …', 'En sevdiğin yemek ne?', ['food/pizza', 'food/chicken', 'food/cake'], A('My favourite food is chicken.', 'En sevdiğim yemek tavuk.')),
-      M('Can I have …, please?', 'Kafede ne istersin?', ['food/sandwich', 'obj/milk', 'food/apple'], A('Can I have some milk, please?', 'Biraz süt alabilir miyim, lütfen?')),
-      M('I like …, but I don’t like …', 'Neyi sever, neyi sevmezsin?', ['food/banana', 'food/peas', 'fv/mushrooms'], A('I like bananas, but I don’t like peas.', 'Muz severim ama bezelye sevmem.')),
-      M("In my lunchbox, I've got …", 'Beslenme çantanda ne var?', ['lunch/open', 'food/apple', 'food/sandwich'], A("In my lunchbox, I've got a sandwich and an apple.", 'Beslenme çantamda bir sandviç ve bir elma var.')),
+      M('My favourite food is …', 'En sevdiğin yemek ne?', ['food/pizza', 'food/chicken', 'food/cake'], A('My favourite food is chicken.', 'En sevdiğim yemek tavuk.'), A('My favourite food is cake.', 'En sevdiğim yemek pasta.')),
+      M('Can I have …, please?', 'Kafede ne istersin?', ['food/sandwich', 'obj/milk', 'food/apple'], A('Can I have some milk, please?', 'Biraz süt alabilir miyim, lütfen?'), A('Can I have a cheese sandwich, please?', 'Peynirli bir sandviç alabilir miyim, lütfen?')),
+      M('I like …, but I don’t like …', 'Neyi sever, neyi sevmezsin?', ['food/banana', 'food/peas', 'fv/mushrooms'], A('I like bananas, but I don’t like peas.', 'Muz severim ama bezelye sevmem.'), A("I like apples, but I don't like mushrooms.", 'Elma severim ama mantar sevmem.')),
+      M("In my lunchbox, I've got …", 'Beslenme çantanda ne var?', ['lunch/open', 'food/apple', 'food/sandwich'], A("In my lunchbox, I've got a sandwich and an apple.", 'Beslenme çantamda bir sandviç ve bir elma var.'), A("In my lunchbox, I've got a banana and some juice.", 'Beslenme çantamda bir muz ve biraz meyve suyu var.')),
     ],
     scene: {
       bg: 'bg/pazar-yatay',
@@ -300,10 +302,10 @@ export const DAYS: Day[] = [
       V('act/friends', '[What] do you [do] on Saturdays?', 'Cumartesileri ne yaparsın?'),
     ],
     mine: [
-      M('On Mondays I …', 'Pazartesileri ne yaparsın?', ['act/swim', 'act/toys', 'act/tv'], A('On Mondays I go swimming.', 'Pazartesileri yüzmeye giderim.')),
-      M('On Saturdays I …', 'Cumartesileri ne yaparsın?', ['act/friends', 'act/bike', 'act/games'], A('On Saturdays I play with my friends.', 'Cumartesileri arkadaşlarımla oynarım.')),
-      M('My favourite lesson is …', 'En sevdiğin ders ne?', ['obj/book', 'obj/board', 'diary/write'], A('My favourite lesson is Maths.', 'En sevdiğim ders matematik.')),
-      M('My favourite day is … because …', 'En sevdiğin gün hangisi? Neden?', ['fam/grandma', 'act/sleep', 'act/football'], A('My favourite day is Sunday because I visit my grandma.', 'En sevdiğim gün pazar çünkü anneannemi ziyaret ederim.')),
+      M('On Mondays I …', 'Pazartesileri ne yaparsın?', ['act/swim', 'act/toys', 'act/tv'], A('On Mondays I go swimming.', 'Pazartesileri yüzmeye giderim.'), A('On Mondays I play with my toys.', 'Pazartesileri oyuncaklarımla oynarım.')),
+      M('On Saturdays I …', 'Cumartesileri ne yaparsın?', ['act/friends', 'act/bike', 'act/games'], A('On Saturdays I play with my friends.', 'Cumartesileri arkadaşlarımla oynarım.'), A('On Saturdays I ride my bike.', 'Cumartesileri bisiklete binerim.')),
+      M('My favourite lesson is …', 'En sevdiğin ders ne?', ['obj/book', 'obj/board', 'diary/write'], A('My favourite lesson is Maths.', 'En sevdiğim ders matematik.'), A('My favourite lesson is English.', 'En sevdiğim ders İngilizce.')),
+      M('My favourite day is … because …', 'En sevdiğin gün hangisi? Neden?', ['fam/grandma', 'act/sleep', 'act/football'], A('My favourite day is Sunday because I visit my grandma.', 'En sevdiğim gün pazar çünkü anneannemi ziyaret ederim.'), A('My favourite day is Saturday because I play football.', 'En sevdiğim gün cumartesi çünkü futbol oynarım.')),
     ],
     scene: {
       bg: 'bg/tiyatro-yatay',
@@ -365,10 +367,10 @@ export const DAYS: Day[] = [
       V('obj/kite', 'My bike is [old], but my kite is [new].', 'Bisikletim eski ama uçurtmam yeni.'),
     ],
     mine: [
-      M("In my room, I've got …", 'Odanda neler var?', ['obj/clock', 'obj/book', 'obj/kite'], A("In my room, I've got a clock and two books.", 'Odamda bir saat ve iki kitap var.')),
-      M('My bag is …', 'Çantan nasıl? Rengi ne, nerede?', ['obj/bag', 'obj/backpack', 'newold/box-new'], A("My bag is lilac. It's on the table.", 'Çantam lila. Masanın üstünde.')),
-      M('My … is new, but my … is old.', 'Neyin yeni, neyin eski?', ['newold/bike-new', 'newold/ball-old', 'newold/box-old'], A('My bike is new, but my ball is old.', 'Bisikletim yeni ama topum eski.')),
-      M('My favourite toy is …', 'En sevdiğin oyuncak ne?', ['obj/teddy-bear', 'obj/robot', 'obj/kite'], A("My favourite toy is my teddy bear. It's brown.", 'En sevdiğim oyuncak ayıcığım. Kahverengi.')),
+      M("In my room, I've got …", 'Odanda neler var?', ['obj/clock', 'obj/book', 'obj/kite'], A("In my room, I've got a clock and two books.", 'Odamda bir saat ve iki kitap var.'), A("In my room, I've got a teddy bear and a kite.", 'Odamda bir oyuncak ayı ve bir uçurtma var.')),
+      M('My bag is …', 'Çantan nasıl? Rengi ne, nerede?', ['obj/bag', 'obj/backpack', 'newold/box-new'], A("My bag is lilac. It's on the table.", 'Çantam lila. Masanın üstünde.'), A("My bag is new. It's under the table.", 'Çantam yeni. Masanın altında.')),
+      M('My … is new, but my … is old.', 'Neyin yeni, neyin eski?', ['newold/bike-new', 'newold/ball-old', 'newold/box-old'], A('My bike is new, but my ball is old.', 'Bisikletim yeni ama topum eski.'), A('My box is new, but my bike is old.', 'Kutum yeni ama bisikletim eski.')),
+      M('My favourite toy is …', 'En sevdiğin oyuncak ne?', ['obj/teddy-bear', 'obj/robot', 'obj/kite'], A("My favourite toy is my teddy bear. It's brown.", 'En sevdiğim oyuncak ayıcığım. Kahverengi.'), A("My favourite toy is my robot. It's blue.", 'En sevdiğim oyuncak robotum. Mavi.')),
     ],
     scene: {
       bg: 'bg/oyuncak-odasi-yatay',
@@ -431,10 +433,10 @@ export const DAYS: Day[] = [
       V('story/dontknow', 'Can you [say] it [again], please?', 'Tekrar söyler misin, lütfen?'),
     ],
     mine: [
-      M("Today I'm …", 'Bugün nasıl hissediyorsun?', ['alya/happy', 'alya/tired', 'alya/hungry'], A("Today I'm happy, but I'm tired.", 'Bugün mutluyum ama yorgunum.')),
-      M("I'm happy when …", 'Ne zaman mutlu olursun?', ['act/friends', 'fam/grandma', 'food/cake'], A("I'm happy when I play with my friends.", 'Arkadaşlarımla oynarken mutlu olurum.')),
-      M("I'm scared of …", 'Neden korkarsın?', ['animal/spider', 'animal/rat', 'animal/lizard'], A("I'm scared of spiders.", 'Örümceklerden korkarım.')),
-      M('Can you …, please?', 'Birinden yardım iste.', ['mia/lost', 'story/dontknow', 'obj/book'], A('Can you open my bag, please?', 'Çantamı açar mısın, lütfen?')),
+      M("Today I'm …", 'Bugün nasıl hissediyorsun?', ['alya/happy', 'alya/tired', 'alya/hungry'], A("Today I'm happy, but I'm tired.", 'Bugün mutluyum ama yorgunum.'), A("Today I'm hungry, but I'm happy.", 'Bugün açım ama mutluyum.')),
+      M("I'm happy when …", 'Ne zaman mutlu olursun?', ['act/friends', 'fam/grandma', 'food/cake'], A("I'm happy when I play with my friends.", 'Arkadaşlarımla oynarken mutlu olurum.'), A("I'm happy when I visit my grandma.", 'Anneannemi ziyaret edince mutlu olurum.')),
+      M("I'm scared of …", 'Neden korkarsın?', ['animal/spider', 'animal/rat', 'animal/lizard'], A("I'm scared of spiders.", 'Örümceklerden korkarım.'), A("I'm scared of rats.", 'Farelerden korkarım.')),
+      M('Can you …, please?', 'Birinden yardım iste.', ['mia/lost', 'story/dontknow', 'obj/book'], A('Can you open my bag, please?', 'Çantamı açar mısın, lütfen?'), A('Can you help me, please?', 'Bana yardım eder misin, lütfen?')),
     ],
     scene: {
       bg: 'bg/orman-gol-yatay',
@@ -495,10 +497,10 @@ export const DAYS: Day[] = [
       V('alya/jump', 'I [can] [speak] English!', 'İngilizce konuşabiliyorum!'),
     ],
     mine: [
-      M('Hello! My name is … and I …', 'Kendini tanıt.', ['alya/wave', 'alya/i', 'alya/my-glasses'], A('Hello! My name is Alya and I like tennis.', 'Merhaba! Adım Alya ve tenis severim.')),
-      M('I like … and …, but I don’t like …', 'Neleri sever, neyi sevmezsin?', ['food/pizza', 'act/swim', 'fv/onions'], A('I like pizza and swimming, but I don’t like onions.', 'Pizza ve yüzmeyi severim ama soğan sevmem.')),
-      M('On Sundays I … with my …', 'Pazar günleri kiminle ne yaparsın?', ['fam/grandma', 'family/dad', 'act/bike'], A('On Sundays I eat cake with my grandma.', 'Pazar günleri anneannemle pasta yerim.')),
-      M('I can …', 'Neler yapabilirsin?', ['act/swim', 'act/football', 'act/bike'], A('I can swim and I can ride a bike.', 'Yüzebilirim ve bisiklete binebilirim.')),
+      M('Hello! My name is … and I …', 'Kendini tanıt.', ['alya/wave', 'alya/i', 'alya/my-glasses'], A('Hello! My name is Alya and I like tennis.', 'Merhaba! Adım Alya ve tenis severim.'), A("Hello! My name is Alya and I've got pink glasses.", 'Merhaba! Adım Alya ve pembe gözlüğüm var.')),
+      M('I like … and …, but I don’t like …', 'Neleri sever, neyi sevmezsin?', ['food/pizza', 'act/swim', 'fv/onions'], A('I like pizza and swimming, but I don’t like onions.', 'Pizza ve yüzmeyi severim ama soğan sevmem.'), A("I like cats and cakes, but I don't like spiders.", 'Kedileri ve pastayı severim ama örümcek sevmem.')),
+      M('On Sundays I … with my …', 'Pazar günleri kiminle ne yaparsın?', ['fam/grandma', 'family/dad', 'act/bike'], A('On Sundays I eat cake with my grandma.', 'Pazar günleri anneannemle pasta yerim.'), A('On Sundays I ride my bike with my dad.', 'Pazar günleri babamla bisiklete binerim.')),
+      M('I can …', 'Neler yapabilirsin?', ['act/swim', 'act/football', 'act/bike'], A('I can swim and I can ride a bike.', 'Yüzebilirim ve bisiklete binebilirim.'), A('I can play football and I can speak English.', 'Futbol oynayabilirim ve İngilizce konuşabilirim.')),
     ],
     scene: PARK,
     qa: [
@@ -534,7 +536,7 @@ export const STEPS: { title: string; tr: string }[] = [
   { title: 'Ses odası', tr: reg('tr', 'Ses odasındasın. Önce dinle. Sonra benimle aynı anda söyle. En sonda tek başına söyle ve kendini dinle.') },
   { title: 'Kaybolan replikler', tr: reg('tr', 'Cümledeki kelimeler yavaş yavaş kaybolacak. Üçüncü turda sadece resim kalacak. Cümlenin hepsini sen söyle!') },
   { title: 'Benim cümlem', tr: reg('tr', 'Bu cümleler seni anlatıyor. Cümleyi kendi bilgilerinle tamamla. İki farklı cümle kur!') },
-  { title: 'Resmi anlat', tr: reg('tr', 'Resme bak ve gördüklerini anlat. Üç kez anlatacaksın. Her seferinde daha kolay olacak!') },
+  { title: 'Resmi anlat', tr: reg('tr', 'Resme bak ve soruları dinle. Sorulara İngilizce cevap ver ve konuşmanı kaydet. Sonra kaydını öğretmenine WhatsApp’tan gönder!') },
   { title: 'Sahnede sorular', tr: reg('tr', 'Soruyu sadece duyacaksın. Beş saniye düşün, sonra konuş. Bir cümle söyleyince durma, bir cümle daha ekle!') },
   { title: 'Tiyatro oyunu', tr: reg('tr', 'Oyun zamanı! Önce metne bakarak prova yap. Sonra metin olmadan oyna. En sonunda perde açılacak!') },
 ]
